@@ -1,0 +1,309 @@
+// 回声灯塔   ·   Echo Lighthouse
+// This entire cartridge runs on the Firefly-32. The screen is 320 by 180 RGB words.
+// Change JUMP to 64, then compile to feel the difference.
+def JUMP = 54;
+def GRAVITY = 4;
+def STRIDE = 20;
+def LEVELS = 6;
+def FRONT = 196608;
+def BACK = 131072;
+def SKY = 65536;
+def KEYS = 262129;
+def SYNC = 262128;
+def SOUND = 262130;
+def DIRTY = 56000;
+def TAPE = 48000;
+def MAX = 1024;
+
+var page;
+var last;
+var buttons;
+var pressed;
+var level;
+var base;
+var frame;
+var won;
+var px;
+var py;
+var vy;
+var dir;
+var pose;
+var grounded;
+var grace;
+var buffer;
+var active;
+var power;
+var stars;
+var score;
+var moves;
+var slot;
+var ghosts;
+var nfall;
+var tick;
+var count;
+var current;
+
+fn clamp(x,a,b) {
+  if(x<a){ret a;}
+  if(x>b){ret b;}
+  ret x;
+}
+fn abs(n) { if(n<0){ret -n;} ret n; }
+fn copy(dst,src,size) {
+  loop(size>=4){
+    ram[dst]=ram[src];
+    ram[dst+1]=ram[src+1];
+    ram[dst+2]=ram[src+2];
+    ram[dst+3]=ram[src+3];
+    src=src+4;dst=dst+4;size=size-4;
+  }
+  loop(size>0){ram[dst]=ram[src];dst=dst+1;src=src+1;size=size-1;}
+}
+fn mark(x,y,w,h) {
+  var a=DIRTY+count*3;
+  ram[a]=x+320*y;ram[a+1]=w;ram[a+2]=h;count=count+1;
+}
+fn erase() {
+  var i=0;
+  loop(i<count){
+    var a=DIRTY+i*3;
+    var j=ram[a];
+    var w=ram[a+1];
+    var h=ram[a+2];
+    loop(h>0){
+      copy(FRONT+j,BACK+j,w);
+      j=j+320;h=h-1;
+    }
+    i=i+1;
+  }
+  count=0;
+}
+fn plot(x,y,color){
+  if((x>=0)&(x<320)&(y>=0)&(y<180)){
+    ram[FRONT+x+y*320]=color;mark(x,y,1,1);
+  }
+}
+fn stamp(id,x,y) {
+  var s=ram[54000+id];
+  var w=ram[s];
+  var h=ram[s+1];
+  var cut=0;
+  if(x<0){cut=-x;x=0;}
+  var skip=0;
+  if(y<0){skip=-y;y=0;}
+  var width=clamp(w-cut,0,320-x);
+  var height=clamp(h-skip,0,180-y);
+  if((width<=0)|(height<=0)){ret 0;}
+  if(page==FRONT){mark(x,y,width,height);}
+  var from=s+2+skip*w+cut;
+  var to=page+y*320+x;
+  loop(height>0){
+    var i=0;
+    loop(i<width){
+      var ink=ram[from+i];
+      if(ink!=0){ram[to+i]=ink;}
+      i=i+1;
+    }
+    from=from+w;to=to+320;height=height-1;
+  }
+}
+fn terrain(){
+  page=BACK;
+  copy(BACK,SKY,57600);
+  var g=0;
+  loop(g<ram[base+4]){
+    var a=base+16+4*g;
+    var i=0;
+    var w=ram[a+2];
+    loop(i<w){
+      var x=ram[a]+16*i;
+      var y=ram[a+1];
+      if(ram[a+3]==1){stamp(54,x,y);}
+      else{
+        var k=33;
+        if(i==0){k=30;}
+        if(i==w-1){k=36;}
+        stamp(k+((g+i)&1)+(i&1),x,y);
+        stamp(41+((i+g*2)&3),x,y-10);
+      }
+      i=i+1;
+    }
+    g=g+1;
+  }
+  stamp(50,ram[base+2]-21,ram[base+3]-69);
+  stamp(59,ram[base]+13,ram[base+1]-26);
+  stamp(59,ram[base+2]-29,ram[base+3]-26);
+  page=FRONT;count=0;copy(FRONT,BACK,57600);
+}
+fn respawn(){
+  px=ram[base]<<3;py=ram[base+1]<<3;vy=0;
+  grounded=1;grace=3;buffer=0;dir=0;pose=0;moves=0;
+}
+fn stage(n){
+  level=n;base=52000+n*64;
+  won=0;active=0;power=0;stars=0;score=0;ghosts=0;slot=0;nfall=0;
+  tick=0;frame=0;respawn();terrain();
+}
+// A tape is a sequence of packed foot positions and animation frame indices.
+// Replaying past the last recorded frame holds the terminal pose indefinitely.
+fn packed(x,y,cell){ret x | (y<<10) | (cell<<20);}
+fn record(){
+  var j=clamp(moves,0,MAX-1);
+  ram[TAPE+slot*MAX+j]=current;
+  if(moves<MAX){moves=moves+1;}
+}
+fn replay(i){
+  var j=slot-i-1;
+  if(j<0){j=j+3;}
+  var t=clamp(moves-1,0,ram[51400+j]-1);
+  ret ram[TAPE+j*MAX+t];
+}
+fn echo(){
+  ram[51400+slot]=moves;slot=slot+1;
+  if(slot==3){slot=0;}
+  if(ghosts<2){ghosts=ghosts+1;}
+  ram[SOUND]=85;respawn();
+}
+fn above(x,y){ret abs(x-(px>>3))<13 & abs(y-(py>>3))<6;}
+fn touch(v,x,y){
+  ret (abs((v&1023)-x)<13)&(abs(((v>>10)&1023)-y)<6);
+}
+fn pads(){
+  var old=active;
+  active=0;power=1;
+  var i=0;
+  loop(i<ram[base+5]){
+    var x=ram[base+6+2*i];
+    var y=ram[base+7+2*i];
+    var on=touch(current,x,y);
+    var j=0;
+    loop(j<ghosts){on=on|touch(replay(j),x,y);j=j+1;}
+    if(on){active=active|(1<<i);}
+    else{power=0;}
+    i=i+1;
+  }
+  if((old!=active)&(active!=0)){ram[SOUND]=76;}
+}
+fn move(){
+  var dx=0;
+  if(buttons&1){dx=dx-STRIDE;dir=6;}
+  if(buttons&2){dx=dx+STRIDE;dir=0;}
+  if(pressed&4){buffer=4;}
+  if((grace>0)&(buffer>0)){vy=-JUMP;grace=0;buffer=0;ram[SOUND]=66;}
+  if(buffer>0){buffer=buffer-1;}
+  if(grace>0){grace=grace-1;}
+  px=clamp(px+dx,8*8,312*8);
+  var old=py;
+  vy=clamp(vy+GRAVITY,-96,61);
+  py=py+vy;grounded=0;
+  if(vy>=0){
+    var j=0;
+    loop(j<ram[base+4]){
+      var a=base+16+j*4;
+      var left=(ram[a]-3)<<3;
+      var right=(ram[a]+ram[a+2]*16+3)<<3;
+      var fy=ram[a+1]<<3;
+      if(((ram[a+3]==0)|power)&(left<=px)&(right>=px)&(old<=fy)&(py>=fy)){
+        py=fy;vy=0;grounded=1;grace=3;
+      }
+      j=j+1;
+    }
+  }
+  if(py>1640){nfall=nfall+1;ram[SOUND]=41;respawn();}
+  pose=0;
+  if((tick&127)>122){pose=1;}
+  if(dx!=0){pose=2+((tick>>2)&1);}
+  if(!grounded){pose=4;if(vy>0){pose=5;}}
+  current=packed(px>>3,py>>3,pose+dir);
+  record();pads();
+  var i=0;
+  loop(i<3){
+    var s=base+10+2*i;
+    if(!(stars&(1<<i))){
+      if((abs((px>>3)-ram[s])<13)&(abs((py>>3)-11-ram[s+1])<16)){
+        stars=stars|(1<<i);score=score+1;ram[SOUND]=79+score*2;
+      }
+    }
+    i=i+1;
+  }
+  if(power&grounded&above(ram[base+2],ram[base+3])){won=1;ram[SOUND]=91;}
+}
+fn drawCat(v,ghost){
+  stamp(1+(v>>20)+ghost*12,(v&1023)-10,((v>>10)&1023)-20);
+}
+fn ambiance(){
+  var i=0;
+  loop(i<16){
+    var x=((i*97+(tick>>2))&255)+24;
+    var y=11+((i*i*43)&63);
+    if(((tick+i*3)&63)<6){stamp(64,x,y);}
+    else{plot(x,y,16772278);}
+    i=i+1;
+  }
+  i=0;
+  loop(i<26){
+    var t=(tick+i*5)&31;
+    var u=188+((i*27+(tick>>3))&63);
+    var v=115+((i*35)&63);
+    if(t<15){plot(u,v,16756083);plot(u+1,v,16759682);}
+    i=i+1;
+  }
+  var pos=((tick>>1)&511)-100;
+  stamp(60+((tick>>2)&3),pos,40+((tick>>3)&3));
+  stamp(60+(((tick+4)>>2)&3),pos-16,36);
+  stamp(60+((tick>>2)&3),pos-25,44);
+}
+fn paint(){
+  erase();ambiance();
+  var i=0;
+  loop(i<ram[base+5]){
+    stamp(52+((active>>i)&1),ram[base+6+i*2]-12,ram[base+7+i*2]-7);i=i+1;
+  }
+  if(power){
+    stamp(51,ram[base+2]-9,ram[base+3]-59);
+    var g=0;
+    loop(g<ram[base+4]){
+      var a=base+16+g*4;
+      if(ram[a+3]){
+        var k=0;
+        loop(k<ram[a+2]){stamp(55,ram[a]+16*k,ram[a+1]);k=k+1;}
+      }
+      g=g+1;
+    }
+  }
+  i=0;
+  loop(i<3){
+    if(!(stars&(1<<i))){
+      var q=((tick>>3)+i)&3;
+      if(q==3){q=1;}
+      stamp(56+((tick>>2)&1),ram[base+10+i*2]-4,ram[base+11+i*2]-4+q);
+    }
+    i=i+1;
+  }
+  i=0;loop(i<ghosts){drawCat(replay(i),1);i=i+1;}
+  drawCat(current,0);
+  if(won){
+    i=0;loop(i<19){
+      stamp(65,ram[base+2]-53+((i*39+tick)&127),10+((i*19+tick*2)&127));i=i+1;
+    }
+  }
+}
+fn main(){
+  stage(clamp(ram[262100],0,LEVELS-1));last=0;
+  loop(1){
+    buttons=ram[KEYS];pressed=buttons&(-last-1);last=buttons;
+    if(pressed&16){stage(level);}
+    if(won){
+      if(pressed&4){stage((level+1)*(level+1<LEVELS));}
+    }
+    if(!won){
+      if(((pressed&8)!=0)&grounded&(moves>1)){echo();}
+      move();
+    }
+    paint();
+    ram[262101]=level;ram[262102]=score;ram[262103]=active;
+    ram[262104]=ghosts;ram[262105]=won;ram[262106]=nfall;
+    ram[262107]=current;ram[262108]=power;ram[262109]=moves;
+    tick=tick+1;frame=frame+1;ram[SYNC]=frame;
+  }
+}

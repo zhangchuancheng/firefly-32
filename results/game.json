@@ -1,0 +1,42 @@
+{
+  "words": 2675,
+  "cycles": 1889101,
+  "frames": [
+    {
+      "level": 0,
+      "initial": 1854004,
+      "idle": 53136,
+      "sha256": "379f197f0484f8edcbe4ee18daa44f2e26cbf2ca140eb1370e29d2c4903964c0"
+    },
+    {
+      "level": 1,
+      "initial": 1821204,
+      "idle": 49877,
+      "sha256": "b9a0d4edbb36560c13cbf216de5fa432191f7e9e04c4daa2a0f2983b564c81c7"
+    },
+    {
+      "level": 2,
+      "initial": 1844171,
+      "idle": 49987,
+      "sha256": "6477dd16849b09f75e3b3ab1a88cacd6f19f5dddd7a5d30c90f30d79e4e221a6"
+    },
+    {
+      "level": 3,
+      "initial": 1829501,
+      "idle": 56991,
+      "sha256": "c1ad61437a7c864264a107014e4c0d5434a239878fab13fb1fd241f7a07d94bc"
+    },
+    {
+      "level": 4,
+      "initial": 1891322,
+      "idle": 57216,
+      "sha256": "c9b22daec125ca0bce10372c60d625c59c683fc4cb754d159e442dc5a0efde2b"
+    },
+    {
+      "level": 5,
+      "initial": 1935136,
+      "idle": 57326,
+      "sha256": "7336c31050fde7daf6942327a3a2a56d30e0b62bb6a21eb25682ed9931073e18"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+// 通过递归计算 10! 。按单步可以检查栈指针 sp。
+fn factorial(n) {
+  if (n <= 1) { ret 1; }
+  ret n * factorial(n-1);
+}
+
+fn main() {
+  var answer = factorial(10);
+  ret answer;
+}

@@ -1,0 +1,41 @@
+{
+  "source": "e445e9a4c7aa1a0f17bdf80c06e48cf3a30790291003dfe741a85af44e292dfb",
+  "stages": [
+    {
+      "stage": 0,
+      "words": 4181,
+      "sha256": "9041460a4f612dbd9010a618aa3ffa6de921f51a03a52fe703aefbbf3ab95959",
+      "cycles": 3001212,
+      "outputWords": 3168,
+      "outputSha256": "bf3c34ef5ec06c40c31ee49509d9f2092260e985e692eb58b93b2dcb0281f9b6",
+      "identical": false
+    },
+    {
+      "stage": 1,
+      "words": 3168,
+      "sha256": "bf3c34ef5ec06c40c31ee49509d9f2092260e985e692eb58b93b2dcb0281f9b6",
+      "cycles": 2102867,
+      "outputWords": 3168,
+      "outputSha256": "bf3c34ef5ec06c40c31ee49509d9f2092260e985e692eb58b93b2dcb0281f9b6",
+      "identical": true
+    },
+    {
+      "stage": 2,
+      "words": 3168,
+      "sha256": "bf3c34ef5ec06c40c31ee49509d9f2092260e985e692eb58b93b2dcb0281f9b6",
+      "cycles": 2102867,
+      "outputWords": 3168,
+      "outputSha256": "bf3c34ef5ec06c40c31ee49509d9f2092260e985e692eb58b93b2dcb0281f9b6",
+      "identical": true
+    },
+    {
+      "stage": 3,
+      "words": 3168,
+      "sha256": "bf3c34ef5ec06c40c31ee49509d9f2092260e985e692eb58b93b2dcb0281f9b6",
+      "cycles": 2102867,
+      "outputWords": 3168,
+      "outputSha256": "bf3c34ef5ec06c40c31ee49509d9f2092260e985e692eb58b93b2dcb0281f9b6",
+      "identical": true
+    }
+  ]
+}

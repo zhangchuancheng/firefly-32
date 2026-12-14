@@ -1,0 +1,7 @@
+matched 500000
+matched 1000000
+matched 1500000
+matched 2000000
+matched 2500000
+matched 3000000
+PASS seed  cycles=3001212  regWrites=2341342  stores=529749  frames=0  wordsCompared=262144  seconds=72.5164

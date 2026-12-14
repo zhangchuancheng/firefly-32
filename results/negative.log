@@ -1,0 +1,1126 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `build/negative.ys' --
+
+1. Executing Verilog-2005 frontend: build/negative.v
+Parsing Verilog input from `build/negative.v' to AST representation.
+Generating RTLIL representation for module `\chain32'.
+Generating RTLIL representation for module `\logic32'.
+Generating RTLIL representation for module `\firefly'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/step_spec.v
+Parsing Verilog input from `rtl/step_spec.v' to AST representation.
+Generating RTLIL representation for module `\stepcheck'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \stepcheck
+Used module:     \firefly
+Used module:         \logic32
+Used module:             \chain32
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \stepcheck
+Used module:     \firefly
+Used module:         \logic32
+Used module:             \chain32
+Removed 0 unused modules.
+Mapping positional arguments of cell firefly.gates (logic32).
+Mapping positional arguments of cell logic32.u (chain32).
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $rtl/step_spec.v:21$proc$534 in module stepcheck.
+Marked 1 switch rules as full_case in process $rtl/step_spec.v:21$proc$534 in module stepcheck.
+Removed 1 dead cases from process $rtl/step_spec.v:21$proc$531 in module stepcheck.
+Marked 1 switch rules as full_case in process $rtl/step_spec.v:21$proc$531 in module stepcheck.
+Removed 1 dead cases from process $rtl/step_spec.v:21$proc$528 in module stepcheck.
+Marked 1 switch rules as full_case in process $rtl/step_spec.v:21$proc$528 in module stepcheck.
+Marked 3 switch rules as full_case in process $rtl/step_spec.v:27$proc$401 in module stepcheck.
+Removed 1 dead cases from process $build/negative.v:66$proc$378 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:66$proc$378 in module firefly.
+Removed 1 dead cases from process $build/negative.v:65$proc$375 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:65$proc$375 in module firefly.
+Removed 1 dead cases from process $build/negative.v:64$proc$372 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:64$proc$372 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$368 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$365 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$362 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$359 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$356 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$353 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$350 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$347 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$344 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$341 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$338 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$335 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$332 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$329 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:92$proc$326 in module firefly.
+Marked 1 switch rules as full_case in process $build/negative.v:33$proc$235 in module logic32.
+Removed a total of 6 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 109 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~40 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$552'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$551'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$550'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$549'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$548'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$547'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$546'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$545'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$544'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$543'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$542'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$541'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$540'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$539'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$538'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:19$proc$537'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:21$proc$534'.
+     1/1: $1$mem2reg_rd$\rf$rtl/step_spec.v:21$398_DATA[31:0]$536
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:21$proc$531'.
+     1/1: $1$mem2reg_rd$\rf$rtl/step_spec.v:21$397_DATA[31:0]$533
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:21$proc$528'.
+     1/1: $1$mem2reg_rd$\rf$rtl/step_spec.v:21$396_DATA[31:0]$530
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$523'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$518'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$513'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$508'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$503'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$498'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$493'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$488'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$483'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$478'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$473'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$468'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$463'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$458'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:72$proc$453'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:64$proc$424'.
+Creating decoders for process `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+     1/8: $3\target[17:0]
+     2/8: $2\target[17:0]
+     3/8: $1\target[17:0]
+     4/8: $1\writes[0:0]
+     5/8: $1\stop[0:0]
+     6/8: $1\invalid[0:0]
+     7/8: $1\stores[0:0]
+     8/8: $1\value[31:0]
+Creating decoders for process `\firefly.$build/negative.v:95$proc$395'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$394'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$393'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$392'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$391'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$390'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$389'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$388'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$387'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$386'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$385'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$384'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$383'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$382'.
+Creating decoders for process `\firefly.$build/negative.v:95$proc$381'.
+Creating decoders for process `\firefly.$build/negative.v:66$proc$378'.
+     1/1: $1$mem2reg_rd$\regs$build/negative.v:66$268_DATA[31:0]$380
+Creating decoders for process `\firefly.$build/negative.v:65$proc$375'.
+     1/1: $1$mem2reg_rd$\regs$build/negative.v:65$267_DATA[31:0]$377
+Creating decoders for process `\firefly.$build/negative.v:64$proc$372'.
+     1/1: $1$mem2reg_rd$\regs$build/negative.v:64$266_DATA[31:0]$374
+Creating decoders for process `\firefly.$build/negative.v:59$proc$371'.
+Creating decoders for process `\firefly.$build/negative.v:92$proc$368'.
+     1/1: $0\bank[15].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$365'.
+     1/1: $0\bank[14].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$362'.
+     1/1: $0\bank[13].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$359'.
+     1/1: $0\bank[12].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$356'.
+     1/1: $0\bank[11].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$353'.
+     1/1: $0\bank[10].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$350'.
+     1/1: $0\bank[9].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$347'.
+     1/1: $0\bank[8].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$344'.
+     1/1: $0\bank[7].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$341'.
+     1/1: $0\bank[6].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$338'.
+     1/1: $0\bank[5].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$335'.
+     1/1: $0\bank[4].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$332'.
+     1/1: $0\bank[3].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$329'.
+     1/1: $0\bank[2].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:92$proc$326'.
+     1/1: $0\bank[1].word[31:0]
+Creating decoders for process `\firefly.$build/negative.v:97$proc$323'.
+Creating decoders for process `\logic32.$build/negative.v:31$proc$264'.
+Creating decoders for process `\logic32.$build/negative.v:30$proc$262'.
+Creating decoders for process `\logic32.$build/negative.v:31$proc$260'.
+Creating decoders for process `\logic32.$build/negative.v:30$proc$258'.
+Creating decoders for process `\logic32.$build/negative.v:31$proc$256'.
+Creating decoders for process `\logic32.$build/negative.v:30$proc$254'.
+Creating decoders for process `\logic32.$build/negative.v:31$proc$252'.
+Creating decoders for process `\logic32.$build/negative.v:30$proc$250'.
+Creating decoders for process `\logic32.$build/negative.v:31$proc$248'.
+Creating decoders for process `\logic32.$build/negative.v:30$proc$246'.
+Creating decoders for process `\logic32.$build/negative.v:25$proc$245'.
+Creating decoders for process `\logic32.$build/negative.v:24$proc$244'.
+Creating decoders for process `\logic32.$build/negative.v:33$proc$235'.
+     1/1: $1\res[31:0]
+Creating decoders for process `\chain32.$build/negative.v:11$proc$222'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$218'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$214'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$210'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$206'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$202'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$198'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$194'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$190'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$186'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$182'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$178'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$174'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$170'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$166'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$162'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$158'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$154'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$150'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$146'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$142'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$138'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$134'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$130'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$126'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$122'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$118'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$114'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$110'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$106'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$102'.
+Creating decoders for process `\chain32.$build/negative.v:11$proc$98'.
+Creating decoders for process `\chain32.$build/negative.v:5$proc$97'.
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\stepcheck.\rf[15]' from process `\stepcheck.$rtl/step_spec.v:19$proc$552'.
+No latch inferred for signal `\stepcheck.\rf[14]' from process `\stepcheck.$rtl/step_spec.v:19$proc$551'.
+No latch inferred for signal `\stepcheck.\rf[13]' from process `\stepcheck.$rtl/step_spec.v:19$proc$550'.
+No latch inferred for signal `\stepcheck.\rf[12]' from process `\stepcheck.$rtl/step_spec.v:19$proc$549'.
+No latch inferred for signal `\stepcheck.\rf[11]' from process `\stepcheck.$rtl/step_spec.v:19$proc$548'.
+No latch inferred for signal `\stepcheck.\rf[10]' from process `\stepcheck.$rtl/step_spec.v:19$proc$547'.
+No latch inferred for signal `\stepcheck.\rf[9]' from process `\stepcheck.$rtl/step_spec.v:19$proc$546'.
+No latch inferred for signal `\stepcheck.\rf[8]' from process `\stepcheck.$rtl/step_spec.v:19$proc$545'.
+No latch inferred for signal `\stepcheck.\rf[7]' from process `\stepcheck.$rtl/step_spec.v:19$proc$544'.
+No latch inferred for signal `\stepcheck.\rf[6]' from process `\stepcheck.$rtl/step_spec.v:19$proc$543'.
+No latch inferred for signal `\stepcheck.\rf[5]' from process `\stepcheck.$rtl/step_spec.v:19$proc$542'.
+No latch inferred for signal `\stepcheck.\rf[4]' from process `\stepcheck.$rtl/step_spec.v:19$proc$541'.
+No latch inferred for signal `\stepcheck.\rf[3]' from process `\stepcheck.$rtl/step_spec.v:19$proc$540'.
+No latch inferred for signal `\stepcheck.\rf[2]' from process `\stepcheck.$rtl/step_spec.v:19$proc$539'.
+No latch inferred for signal `\stepcheck.\rf[1]' from process `\stepcheck.$rtl/step_spec.v:19$proc$538'.
+No latch inferred for signal `\stepcheck.\rf[0]' from process `\stepcheck.$rtl/step_spec.v:19$proc$537'.
+No latch inferred for signal `\stepcheck.$mem2reg_rd$\rf$rtl/step_spec.v:21$398_DATA' from process `\stepcheck.$rtl/step_spec.v:21$proc$534'.
+No latch inferred for signal `\stepcheck.$mem2reg_rd$\rf$rtl/step_spec.v:21$397_DATA' from process `\stepcheck.$rtl/step_spec.v:21$proc$531'.
+No latch inferred for signal `\stepcheck.$mem2reg_rd$\rf$rtl/step_spec.v:21$396_DATA' from process `\stepcheck.$rtl/step_spec.v:21$proc$528'.
+No latch inferred for signal `\stepcheck.\value' from process `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+No latch inferred for signal `\stepcheck.\target' from process `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+No latch inferred for signal `\stepcheck.\writes' from process `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+No latch inferred for signal `\stepcheck.\stores' from process `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+No latch inferred for signal `\stepcheck.\stop' from process `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+No latch inferred for signal `\stepcheck.\invalid' from process `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+No latch inferred for signal `\firefly.\regs[15]' from process `\firefly.$build/negative.v:95$proc$395'.
+No latch inferred for signal `\firefly.\regs[14]' from process `\firefly.$build/negative.v:95$proc$394'.
+No latch inferred for signal `\firefly.\regs[13]' from process `\firefly.$build/negative.v:95$proc$393'.
+No latch inferred for signal `\firefly.\regs[12]' from process `\firefly.$build/negative.v:95$proc$392'.
+No latch inferred for signal `\firefly.\regs[11]' from process `\firefly.$build/negative.v:95$proc$391'.
+No latch inferred for signal `\firefly.\regs[10]' from process `\firefly.$build/negative.v:95$proc$390'.
+No latch inferred for signal `\firefly.\regs[9]' from process `\firefly.$build/negative.v:95$proc$389'.
+No latch inferred for signal `\firefly.\regs[8]' from process `\firefly.$build/negative.v:95$proc$388'.
+No latch inferred for signal `\firefly.\regs[7]' from process `\firefly.$build/negative.v:95$proc$387'.
+No latch inferred for signal `\firefly.\regs[6]' from process `\firefly.$build/negative.v:95$proc$386'.
+No latch inferred for signal `\firefly.\regs[5]' from process `\firefly.$build/negative.v:95$proc$385'.
+No latch inferred for signal `\firefly.\regs[4]' from process `\firefly.$build/negative.v:95$proc$384'.
+No latch inferred for signal `\firefly.\regs[3]' from process `\firefly.$build/negative.v:95$proc$383'.
+No latch inferred for signal `\firefly.\regs[2]' from process `\firefly.$build/negative.v:95$proc$382'.
+No latch inferred for signal `\firefly.\regs[1]' from process `\firefly.$build/negative.v:95$proc$381'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$build/negative.v:66$268_DATA' from process `\firefly.$build/negative.v:66$proc$378'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$build/negative.v:65$267_DATA' from process `\firefly.$build/negative.v:65$proc$375'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$build/negative.v:64$266_DATA' from process `\firefly.$build/negative.v:64$proc$372'.
+No latch inferred for signal `\firefly.\regs[0]' from process `\firefly.$build/negative.v:59$proc$371'.
+No latch inferred for signal `\logic32.\r[5]' from process `\logic32.$build/negative.v:31$proc$264'.
+No latch inferred for signal `\logic32.\l[5]' from process `\logic32.$build/negative.v:30$proc$262'.
+No latch inferred for signal `\logic32.\r[4]' from process `\logic32.$build/negative.v:31$proc$260'.
+No latch inferred for signal `\logic32.\l[4]' from process `\logic32.$build/negative.v:30$proc$258'.
+No latch inferred for signal `\logic32.\r[3]' from process `\logic32.$build/negative.v:31$proc$256'.
+No latch inferred for signal `\logic32.\l[3]' from process `\logic32.$build/negative.v:30$proc$254'.
+No latch inferred for signal `\logic32.\r[2]' from process `\logic32.$build/negative.v:31$proc$252'.
+No latch inferred for signal `\logic32.\l[2]' from process `\logic32.$build/negative.v:30$proc$250'.
+No latch inferred for signal `\logic32.\r[1]' from process `\logic32.$build/negative.v:31$proc$248'.
+No latch inferred for signal `\logic32.\l[1]' from process `\logic32.$build/negative.v:30$proc$246'.
+No latch inferred for signal `\logic32.\r[0]' from process `\logic32.$build/negative.v:25$proc$245'.
+No latch inferred for signal `\logic32.\l[0]' from process `\logic32.$build/negative.v:24$proc$244'.
+No latch inferred for signal `\logic32.\res' from process `\logic32.$build/negative.v:33$proc$235'.
+No latch inferred for signal `\chain32.\c[32]' from process `\chain32.$build/negative.v:11$proc$222'.
+No latch inferred for signal `\chain32.\c[31]' from process `\chain32.$build/negative.v:11$proc$218'.
+No latch inferred for signal `\chain32.\c[30]' from process `\chain32.$build/negative.v:11$proc$214'.
+No latch inferred for signal `\chain32.\c[29]' from process `\chain32.$build/negative.v:11$proc$210'.
+No latch inferred for signal `\chain32.\c[28]' from process `\chain32.$build/negative.v:11$proc$206'.
+No latch inferred for signal `\chain32.\c[27]' from process `\chain32.$build/negative.v:11$proc$202'.
+No latch inferred for signal `\chain32.\c[26]' from process `\chain32.$build/negative.v:11$proc$198'.
+No latch inferred for signal `\chain32.\c[25]' from process `\chain32.$build/negative.v:11$proc$194'.
+No latch inferred for signal `\chain32.\c[24]' from process `\chain32.$build/negative.v:11$proc$190'.
+No latch inferred for signal `\chain32.\c[23]' from process `\chain32.$build/negative.v:11$proc$186'.
+No latch inferred for signal `\chain32.\c[22]' from process `\chain32.$build/negative.v:11$proc$182'.
+No latch inferred for signal `\chain32.\c[21]' from process `\chain32.$build/negative.v:11$proc$178'.
+No latch inferred for signal `\chain32.\c[20]' from process `\chain32.$build/negative.v:11$proc$174'.
+No latch inferred for signal `\chain32.\c[19]' from process `\chain32.$build/negative.v:11$proc$170'.
+No latch inferred for signal `\chain32.\c[18]' from process `\chain32.$build/negative.v:11$proc$166'.
+No latch inferred for signal `\chain32.\c[17]' from process `\chain32.$build/negative.v:11$proc$162'.
+No latch inferred for signal `\chain32.\c[16]' from process `\chain32.$build/negative.v:11$proc$158'.
+No latch inferred for signal `\chain32.\c[15]' from process `\chain32.$build/negative.v:11$proc$154'.
+No latch inferred for signal `\chain32.\c[14]' from process `\chain32.$build/negative.v:11$proc$150'.
+No latch inferred for signal `\chain32.\c[13]' from process `\chain32.$build/negative.v:11$proc$146'.
+No latch inferred for signal `\chain32.\c[12]' from process `\chain32.$build/negative.v:11$proc$142'.
+No latch inferred for signal `\chain32.\c[11]' from process `\chain32.$build/negative.v:11$proc$138'.
+No latch inferred for signal `\chain32.\c[10]' from process `\chain32.$build/negative.v:11$proc$134'.
+No latch inferred for signal `\chain32.\c[9]' from process `\chain32.$build/negative.v:11$proc$130'.
+No latch inferred for signal `\chain32.\c[8]' from process `\chain32.$build/negative.v:11$proc$126'.
+No latch inferred for signal `\chain32.\c[7]' from process `\chain32.$build/negative.v:11$proc$122'.
+No latch inferred for signal `\chain32.\c[6]' from process `\chain32.$build/negative.v:11$proc$118'.
+No latch inferred for signal `\chain32.\c[5]' from process `\chain32.$build/negative.v:11$proc$114'.
+No latch inferred for signal `\chain32.\c[4]' from process `\chain32.$build/negative.v:11$proc$110'.
+No latch inferred for signal `\chain32.\c[3]' from process `\chain32.$build/negative.v:11$proc$106'.
+No latch inferred for signal `\chain32.\c[2]' from process `\chain32.$build/negative.v:11$proc$102'.
+No latch inferred for signal `\chain32.\c[1]' from process `\chain32.$build/negative.v:11$proc$98'.
+No latch inferred for signal `\chain32.\c[0]' from process `\chain32.$build/negative.v:5$proc$97'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\stepcheck.\next_state [511:480]' using process `\stepcheck.$rtl/step_spec.v:72$proc$523'.
+  created $dff cell `$procdff$941' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [479:448]' using process `\stepcheck.$rtl/step_spec.v:72$proc$518'.
+  created $dff cell `$procdff$942' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [447:416]' using process `\stepcheck.$rtl/step_spec.v:72$proc$513'.
+  created $dff cell `$procdff$943' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [415:384]' using process `\stepcheck.$rtl/step_spec.v:72$proc$508'.
+  created $dff cell `$procdff$944' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [383:352]' using process `\stepcheck.$rtl/step_spec.v:72$proc$503'.
+  created $dff cell `$procdff$945' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [351:320]' using process `\stepcheck.$rtl/step_spec.v:72$proc$498'.
+  created $dff cell `$procdff$946' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [319:288]' using process `\stepcheck.$rtl/step_spec.v:72$proc$493'.
+  created $dff cell `$procdff$947' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [287:256]' using process `\stepcheck.$rtl/step_spec.v:72$proc$488'.
+  created $dff cell `$procdff$948' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [255:224]' using process `\stepcheck.$rtl/step_spec.v:72$proc$483'.
+  created $dff cell `$procdff$949' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [223:192]' using process `\stepcheck.$rtl/step_spec.v:72$proc$478'.
+  created $dff cell `$procdff$950' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [191:160]' using process `\stepcheck.$rtl/step_spec.v:72$proc$473'.
+  created $dff cell `$procdff$951' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [159:128]' using process `\stepcheck.$rtl/step_spec.v:72$proc$468'.
+  created $dff cell `$procdff$952' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [127:96]' using process `\stepcheck.$rtl/step_spec.v:72$proc$463'.
+  created $dff cell `$procdff$953' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [95:64]' using process `\stepcheck.$rtl/step_spec.v:72$proc$458'.
+  created $dff cell `$procdff$954' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [63:32]' using process `\stepcheck.$rtl/step_spec.v:72$proc$453'.
+  created $dff cell `$procdff$955' with positive edge clock.
+Creating register for signal `\stepcheck.\next_state [31:0]' using process `\stepcheck.$rtl/step_spec.v:64$proc$424'.
+  created $dff cell `$procdff$956' with positive edge clock.
+Creating register for signal `\stepcheck.\check_pc' using process `\stepcheck.$rtl/step_spec.v:64$proc$424'.
+  created $dff cell `$procdff$957' with positive edge clock.
+Creating register for signal `\stepcheck.\bad_bus' using process `\stepcheck.$rtl/step_spec.v:64$proc$424'.
+  created $dff cell `$procdff$958' with positive edge clock.
+Creating register for signal `\firefly.\bank[15].word' using process `\firefly.$build/negative.v:92$proc$368'.
+  created $dff cell `$procdff$959' with positive edge clock.
+Creating register for signal `\firefly.\bank[14].word' using process `\firefly.$build/negative.v:92$proc$365'.
+  created $dff cell `$procdff$960' with positive edge clock.
+Creating register for signal `\firefly.\bank[13].word' using process `\firefly.$build/negative.v:92$proc$362'.
+  created $dff cell `$procdff$961' with positive edge clock.
+Creating register for signal `\firefly.\bank[12].word' using process `\firefly.$build/negative.v:92$proc$359'.
+  created $dff cell `$procdff$962' with positive edge clock.
+Creating register for signal `\firefly.\bank[11].word' using process `\firefly.$build/negative.v:92$proc$356'.
+  created $dff cell `$procdff$963' with positive edge clock.
+Creating register for signal `\firefly.\bank[10].word' using process `\firefly.$build/negative.v:92$proc$353'.
+  created $dff cell `$procdff$964' with positive edge clock.
+Creating register for signal `\firefly.\bank[9].word' using process `\firefly.$build/negative.v:92$proc$350'.
+  created $dff cell `$procdff$965' with positive edge clock.
+Creating register for signal `\firefly.\bank[8].word' using process `\firefly.$build/negative.v:92$proc$347'.
+  created $dff cell `$procdff$966' with positive edge clock.
+Creating register for signal `\firefly.\bank[7].word' using process `\firefly.$build/negative.v:92$proc$344'.
+  created $dff cell `$procdff$967' with positive edge clock.
+Creating register for signal `\firefly.\bank[6].word' using process `\firefly.$build/negative.v:92$proc$341'.
+  created $dff cell `$procdff$968' with positive edge clock.
+Creating register for signal `\firefly.\bank[5].word' using process `\firefly.$build/negative.v:92$proc$338'.
+  created $dff cell `$procdff$969' with positive edge clock.
+Creating register for signal `\firefly.\bank[4].word' using process `\firefly.$build/negative.v:92$proc$335'.
+  created $dff cell `$procdff$970' with positive edge clock.
+Creating register for signal `\firefly.\bank[3].word' using process `\firefly.$build/negative.v:92$proc$332'.
+  created $dff cell `$procdff$971' with positive edge clock.
+Creating register for signal `\firefly.\bank[2].word' using process `\firefly.$build/negative.v:92$proc$329'.
+  created $dff cell `$procdff$972' with positive edge clock.
+Creating register for signal `\firefly.\bank[1].word' using process `\firefly.$build/negative.v:92$proc$326'.
+  created $dff cell `$procdff$973' with positive edge clock.
+Creating register for signal `\firefly.\pc' using process `\firefly.$build/negative.v:97$proc$323'.
+  created $dff cell `$procdff$974' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$552'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$551'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$550'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$549'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$548'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$547'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$546'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$545'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$544'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$543'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$542'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$541'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$540'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$539'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$538'.
+Removing empty process `stepcheck.$rtl/step_spec.v:19$proc$537'.
+Found and cleaned up 1 empty switch in `\stepcheck.$rtl/step_spec.v:21$proc$534'.
+Removing empty process `stepcheck.$rtl/step_spec.v:21$proc$534'.
+Found and cleaned up 1 empty switch in `\stepcheck.$rtl/step_spec.v:21$proc$531'.
+Removing empty process `stepcheck.$rtl/step_spec.v:21$proc$531'.
+Found and cleaned up 1 empty switch in `\stepcheck.$rtl/step_spec.v:21$proc$528'.
+Removing empty process `stepcheck.$rtl/step_spec.v:21$proc$528'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$523'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$518'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$513'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$508'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$503'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$498'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$493'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$488'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$483'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$478'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$473'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$468'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$463'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$458'.
+Removing empty process `stepcheck.$rtl/step_spec.v:72$proc$453'.
+Removing empty process `stepcheck.$rtl/step_spec.v:64$proc$424'.
+Found and cleaned up 3 empty switches in `\stepcheck.$rtl/step_spec.v:27$proc$401'.
+Removing empty process `stepcheck.$rtl/step_spec.v:27$proc$401'.
+Removing empty process `firefly.$build/negative.v:95$proc$395'.
+Removing empty process `firefly.$build/negative.v:95$proc$394'.
+Removing empty process `firefly.$build/negative.v:95$proc$393'.
+Removing empty process `firefly.$build/negative.v:95$proc$392'.
+Removing empty process `firefly.$build/negative.v:95$proc$391'.
+Removing empty process `firefly.$build/negative.v:95$proc$390'.
+Removing empty process `firefly.$build/negative.v:95$proc$389'.
+Removing empty process `firefly.$build/negative.v:95$proc$388'.
+Removing empty process `firefly.$build/negative.v:95$proc$387'.
+Removing empty process `firefly.$build/negative.v:95$proc$386'.
+Removing empty process `firefly.$build/negative.v:95$proc$385'.
+Removing empty process `firefly.$build/negative.v:95$proc$384'.
+Removing empty process `firefly.$build/negative.v:95$proc$383'.
+Removing empty process `firefly.$build/negative.v:95$proc$382'.
+Removing empty process `firefly.$build/negative.v:95$proc$381'.
+Found and cleaned up 1 empty switch in `\firefly.$build/negative.v:66$proc$378'.
+Removing empty process `firefly.$build/negative.v:66$proc$378'.
+Found and cleaned up 1 empty switch in `\firefly.$build/negative.v:65$proc$375'.
+Removing empty process `firefly.$build/negative.v:65$proc$375'.
+Found and cleaned up 1 empty switch in `\firefly.$build/negative.v:64$proc$372'.
+Removing empty process `firefly.$build/negative.v:64$proc$372'.
+Removing empty process `firefly.$build/negative.v:59$proc$371'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$368'.
+Removing empty process `firefly.$build/negative.v:92$proc$368'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$365'.
+Removing empty process `firefly.$build/negative.v:92$proc$365'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$362'.
+Removing empty process `firefly.$build/negative.v:92$proc$362'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$359'.
+Removing empty process `firefly.$build/negative.v:92$proc$359'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$356'.
+Removing empty process `firefly.$build/negative.v:92$proc$356'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$353'.
+Removing empty process `firefly.$build/negative.v:92$proc$353'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$350'.
+Removing empty process `firefly.$build/negative.v:92$proc$350'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$347'.
+Removing empty process `firefly.$build/negative.v:92$proc$347'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$344'.
+Removing empty process `firefly.$build/negative.v:92$proc$344'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$341'.
+Removing empty process `firefly.$build/negative.v:92$proc$341'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$338'.
+Removing empty process `firefly.$build/negative.v:92$proc$338'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$335'.
+Removing empty process `firefly.$build/negative.v:92$proc$335'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$332'.
+Removing empty process `firefly.$build/negative.v:92$proc$332'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$329'.
+Removing empty process `firefly.$build/negative.v:92$proc$329'.
+Found and cleaned up 2 empty switches in `\firefly.$build/negative.v:92$proc$326'.
+Removing empty process `firefly.$build/negative.v:92$proc$326'.
+Removing empty process `firefly.$build/negative.v:97$proc$323'.
+Removing empty process `logic32.$build/negative.v:31$proc$264'.
+Removing empty process `logic32.$build/negative.v:30$proc$262'.
+Removing empty process `logic32.$build/negative.v:31$proc$260'.
+Removing empty process `logic32.$build/negative.v:30$proc$258'.
+Removing empty process `logic32.$build/negative.v:31$proc$256'.
+Removing empty process `logic32.$build/negative.v:30$proc$254'.
+Removing empty process `logic32.$build/negative.v:31$proc$252'.
+Removing empty process `logic32.$build/negative.v:30$proc$250'.
+Removing empty process `logic32.$build/negative.v:31$proc$248'.
+Removing empty process `logic32.$build/negative.v:30$proc$246'.
+Removing empty process `logic32.$build/negative.v:25$proc$245'.
+Removing empty process `logic32.$build/negative.v:24$proc$244'.
+Found and cleaned up 1 empty switch in `\logic32.$build/negative.v:33$proc$235'.
+Removing empty process `logic32.$build/negative.v:33$proc$235'.
+Removing empty process `chain32.$build/negative.v:11$proc$222'.
+Removing empty process `chain32.$build/negative.v:11$proc$218'.
+Removing empty process `chain32.$build/negative.v:11$proc$214'.
+Removing empty process `chain32.$build/negative.v:11$proc$210'.
+Removing empty process `chain32.$build/negative.v:11$proc$206'.
+Removing empty process `chain32.$build/negative.v:11$proc$202'.
+Removing empty process `chain32.$build/negative.v:11$proc$198'.
+Removing empty process `chain32.$build/negative.v:11$proc$194'.
+Removing empty process `chain32.$build/negative.v:11$proc$190'.
+Removing empty process `chain32.$build/negative.v:11$proc$186'.
+Removing empty process `chain32.$build/negative.v:11$proc$182'.
+Removing empty process `chain32.$build/negative.v:11$proc$178'.
+Removing empty process `chain32.$build/negative.v:11$proc$174'.
+Removing empty process `chain32.$build/negative.v:11$proc$170'.
+Removing empty process `chain32.$build/negative.v:11$proc$166'.
+Removing empty process `chain32.$build/negative.v:11$proc$162'.
+Removing empty process `chain32.$build/negative.v:11$proc$158'.
+Removing empty process `chain32.$build/negative.v:11$proc$154'.
+Removing empty process `chain32.$build/negative.v:11$proc$150'.
+Removing empty process `chain32.$build/negative.v:11$proc$146'.
+Removing empty process `chain32.$build/negative.v:11$proc$142'.
+Removing empty process `chain32.$build/negative.v:11$proc$138'.
+Removing empty process `chain32.$build/negative.v:11$proc$134'.
+Removing empty process `chain32.$build/negative.v:11$proc$130'.
+Removing empty process `chain32.$build/negative.v:11$proc$126'.
+Removing empty process `chain32.$build/negative.v:11$proc$122'.
+Removing empty process `chain32.$build/negative.v:11$proc$118'.
+Removing empty process `chain32.$build/negative.v:11$proc$114'.
+Removing empty process `chain32.$build/negative.v:11$proc$110'.
+Removing empty process `chain32.$build/negative.v:11$proc$106'.
+Removing empty process `chain32.$build/negative.v:11$proc$102'.
+Removing empty process `chain32.$build/negative.v:11$proc$98'.
+Removing empty process `chain32.$build/negative.v:5$proc$97'.
+Cleaned up 40 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+<suppressed ~5 debug messages>
+Optimizing module firefly.
+<suppressed ~7 debug messages>
+Optimizing module logic32.
+<suppressed ~3 debug messages>
+Optimizing module chain32.
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module stepcheck...
+Checking module firefly...
+Checking module logic32...
+Checking module chain32...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module firefly.
+Deleting now unused module logic32.
+Deleting now unused module chain32.
+<suppressed ~3 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module stepcheck...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+Removed 0 unused cells and 352 unused wires.
+<suppressed ~3 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+<suppressed ~2 debug messages>
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 729 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Computing hashes of 533 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+<suppressed ~588 debug messages>
+Removed a total of 196 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stepcheck..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$649.
+    dead port 2/2 on $mux $procmux$625.
+Removed 2 multiplexer ports.
+<suppressed ~231 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stepcheck.
+    New ctrl vector for $pmux cell $procmux$729: $auto$opt_reduce.cc:137:opt_pmux$979
+    New ctrl vector for $pmux cell $procmux$702: $auto$opt_reduce.cc:137:opt_pmux$981
+    New ctrl vector for $pmux cell $procmux$679: $auto$opt_reduce.cc:137:opt_pmux$983
+    New ctrl vector for $pmux cell $procmux$652: { $auto$opt_reduce.cc:137:opt_pmux$985 $flatten\dut.$build/negative.v:88$eq$319_Y $flatten\dut.$build/negative.v:79$eq$289_Y $flatten\dut.$build/negative.v:87$eq$311_Y $flatten\dut.$build/negative.v:87$eq$308_Y }
+  Optimizing cells in module \stepcheck.
+Performed a total of 4 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 535 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Computing hashes of 532 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Computing hashes of 524 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+Removed 0 unused cells and 206 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+<suppressed ~6 debug messages>
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stepcheck..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~223 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stepcheck.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 518 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+
+3.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stepcheck..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~223 debug messages>
+
+3.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stepcheck.
+Performed a total of 0 changes.
+
+3.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 517 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Removed a total of 0 cells.
+
+3.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+
+3.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+
+3.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell stepcheck.$rtl/step_spec.v:23$add$400 ($add).
+Removed top 14 bits (of 32) from port Y of cell stepcheck.$rtl/step_spec.v:23$add$400 ($add).
+Removed top 14 bits (of 32) from mux cell stepcheck.$rtl/step_spec.v:65$ternary$426 ($mux).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$781_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$782_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$783_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$784_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$785_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$786_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$787_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$788_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$789_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$790_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$791_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$792_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$793_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$procmux$794_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$build/negative.v:94$eq$345 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$build/negative.v:94$eq$342 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$build/negative.v:94$eq$339 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$build/negative.v:94$eq$336 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.$build/negative.v:94$eq$333 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.$build/negative.v:94$eq$330 ($eq).
+Removed top 3 bits (of 4) from port B of cell stepcheck.$flatten\dut.$build/negative.v:94$eq$327 ($eq).
+Removed top 4 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:88$eq$319 ($eq).
+Removed top 17 bits (of 18) from port B of cell stepcheck.$flatten\dut.$build/negative.v:88$xor$318 ($xor).
+Removed top 4 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:87$eq$311 ($eq).
+Removed top 5 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:87$eq$308 ($eq).
+Removed top 3 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:86$eq$299 ($eq).
+Removed top 5 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:84$eq$297 ($eq).
+Removed top 16 bits (of 32) from port B of cell stepcheck.$flatten\dut.$build/negative.v:83$or$296 ($or).
+Removed top 5 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:83$eq$295 ($eq).
+Removed top 6 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:82$eq$294 ($eq).
+Removed top 6 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:81$eq$293 ($eq).
+Removed top 7 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:80$eq$292 ($eq).
+Removed top 4 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:79$eq$289 ($eq).
+Removed top 29 bits (of 32) from port B of cell stepcheck.$flatten\dut.$build/negative.v:79$le$286 ($le).
+Removed top 31 bits (of 32) from port B of cell stepcheck.$flatten\dut.$build/negative.v:79$ge$285 ($ge).
+Removed top 5 bits (of 8) from port B of cell stepcheck.$flatten\dut.$build/negative.v:77$eq$280 ($eq).
+Removed top 28 bits (of 32) from port B of cell stepcheck.$flatten\dut.$build/negative.v:73$le$274 ($le).
+Removed top 27 bits (of 32) from port B of cell stepcheck.$flatten\dut.$build/negative.v:72$le$272 ($le).
+Removed top 27 bits (of 32) from port B of cell stepcheck.$flatten\dut.$build/negative.v:72$ge$271 ($ge).
+Removed top 17 bits (of 18) from port B of cell stepcheck.$flatten\dut.$build/negative.v:71$add$270 ($add).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.\gates.$procmux$935_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.\gates.$procmux$935_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.\gates.$procmux$936_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.\gates.$procmux$937_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.\gates.$procmux$938_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.\gates.$procmux$939_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell stepcheck.$flatten\dut.\gates.$procmux$940_CMP1 ($eq).
+Removed top 3 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$850_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$849_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$848_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$847_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$846_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$845_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$844_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$833_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$832_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$831_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$830_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$829_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$828_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell stepcheck.$flatten\dut.$procmux$827_CMP0 ($eq).
+Removed top 14 bits (of 32) from mux cell stepcheck.$flatten\dut.$build/negative.v:97$ternary$325 ($mux).
+Removed top 31 bits (of 32) from wire stepcheck.$rtl/step_spec.v:54$ge$418_Y.
+Removed top 31 bits (of 32) from wire stepcheck.$rtl/step_spec.v:53$gt$417_Y.
+Removed top 31 bits (of 32) from wire stepcheck.$rtl/step_spec.v:52$le$416_Y.
+Removed top 31 bits (of 32) from wire stepcheck.$rtl/step_spec.v:51$lt$415_Y.
+Removed top 31 bits (of 32) from wire stepcheck.$rtl/step_spec.v:50$ne$414_Y.
+Removed top 31 bits (of 32) from wire stepcheck.$rtl/step_spec.v:49$eq$413_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 517 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Computing hashes of 516 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== stepcheck ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      545 wires
+     7581 wire bits
+      231 public wires
+     4604 public wire bits
+        8 ports
+      111 port bits
+      516 cells
+        3   $add
+       65   $and
+       34   $dff
+       84   $eq
+        3   $ge
+        1   $gt
+        4   $le
+       42   $logic_and
+       11   $logic_not
+       12   $logic_or
+        1   $lt
+        1   $mul
+       89   $mux
+        8   $ne
+        1   $not
+       35   $or
+        6   $pmux
+        3   $reduce_bool
+        7   $reduce_or
+        3   $scopeinfo
+        1   $shl
+        1   $shr
+        1   $sshr
+        1   $sub
+       99   $xor
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module stepcheck...
+Found and reported 0 problems.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+<suppressed ~15 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 514 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Computing hashes of 513 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stepcheck..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~183 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stepcheck.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 513 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$779 in front of them:
+        $rtl/step_spec.v:42$sub$406
+        $rtl/step_spec.v:41$add$405
+
+4.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$957 ($dff) from module stepcheck (D = \target, Q = \check_pc, rval = 18'000000000000000000).
+Adding SRST signal on $procdff$955 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$456_Y, Q = \next_state [63:32], rval = 0).
+Adding SRST signal on $procdff$954 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$461_Y, Q = \next_state [95:64], rval = 0).
+Adding SRST signal on $procdff$953 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$466_Y, Q = \next_state [127:96], rval = 0).
+Adding SRST signal on $procdff$952 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$471_Y, Q = \next_state [159:128], rval = 0).
+Adding SRST signal on $procdff$951 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$476_Y, Q = \next_state [191:160], rval = 0).
+Adding SRST signal on $procdff$950 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$481_Y, Q = \next_state [223:192], rval = 0).
+Adding SRST signal on $procdff$949 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$486_Y, Q = \next_state [255:224], rval = 0).
+Adding SRST signal on $procdff$948 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$491_Y, Q = \next_state [287:256], rval = 0).
+Adding SRST signal on $procdff$947 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$496_Y, Q = \next_state [319:288], rval = 0).
+Adding SRST signal on $procdff$946 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$501_Y, Q = \next_state [351:320], rval = 0).
+Adding SRST signal on $procdff$945 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$506_Y, Q = \next_state [383:352], rval = 0).
+Adding SRST signal on $procdff$944 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$511_Y, Q = \next_state [415:384], rval = 0).
+Adding SRST signal on $procdff$943 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$516_Y, Q = \next_state [447:416], rval = 0).
+Adding SRST signal on $procdff$942 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$521_Y, Q = \next_state [479:448], rval = 0).
+Adding SRST signal on $procdff$941 ($dff) from module stepcheck (D = $rtl/step_spec.v:72$ternary$526_Y, Q = \next_state [511:480], rval = 0).
+Adding SRST signal on $flatten\dut.$procdff$974 ($dff) from module stepcheck (D = \dut.pcnext, Q = \dut.pc, rval = 18'000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1021 ($sdff) from module stepcheck (D = $flatten\dut.$build/negative.v:88$ternary$321_Y, Q = \dut.pc).
+Adding SRST signal on $flatten\dut.$procdff$973 ($dff) from module stepcheck (D = $flatten\dut.$procmux$922_Y, Q = \dut.bank[1].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1023 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[1].word).
+Adding SRST signal on $flatten\dut.$procdff$972 ($dff) from module stepcheck (D = $flatten\dut.$procmux$917_Y, Q = \dut.bank[2].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1025 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[2].word).
+Adding SRST signal on $flatten\dut.$procdff$971 ($dff) from module stepcheck (D = $flatten\dut.$procmux$912_Y, Q = \dut.bank[3].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1027 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[3].word).
+Adding SRST signal on $flatten\dut.$procdff$970 ($dff) from module stepcheck (D = $flatten\dut.$procmux$907_Y, Q = \dut.bank[4].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1029 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[4].word).
+Adding SRST signal on $flatten\dut.$procdff$969 ($dff) from module stepcheck (D = $flatten\dut.$procmux$902_Y, Q = \dut.bank[5].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1031 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[5].word).
+Adding SRST signal on $flatten\dut.$procdff$968 ($dff) from module stepcheck (D = $flatten\dut.$procmux$897_Y, Q = \dut.bank[6].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1033 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[6].word).
+Adding SRST signal on $flatten\dut.$procdff$967 ($dff) from module stepcheck (D = $flatten\dut.$procmux$892_Y, Q = \dut.bank[7].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1035 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[7].word).
+Adding SRST signal on $flatten\dut.$procdff$966 ($dff) from module stepcheck (D = $flatten\dut.$procmux$887_Y, Q = \dut.bank[8].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1037 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[8].word).
+Adding SRST signal on $flatten\dut.$procdff$965 ($dff) from module stepcheck (D = $flatten\dut.$procmux$882_Y, Q = \dut.bank[9].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1039 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[9].word).
+Adding SRST signal on $flatten\dut.$procdff$964 ($dff) from module stepcheck (D = $flatten\dut.$procmux$877_Y, Q = \dut.bank[10].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1041 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[10].word).
+Adding SRST signal on $flatten\dut.$procdff$963 ($dff) from module stepcheck (D = $flatten\dut.$procmux$872_Y, Q = \dut.bank[11].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1043 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[11].word).
+Adding SRST signal on $flatten\dut.$procdff$962 ($dff) from module stepcheck (D = $flatten\dut.$procmux$867_Y, Q = \dut.bank[12].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1045 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[12].word).
+Adding SRST signal on $flatten\dut.$procdff$961 ($dff) from module stepcheck (D = $flatten\dut.$procmux$862_Y, Q = \dut.bank[13].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1047 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[13].word).
+Adding SRST signal on $flatten\dut.$procdff$960 ($dff) from module stepcheck (D = $flatten\dut.$procmux$857_Y, Q = \dut.bank[14].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1049 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[14].word).
+Adding SRST signal on $flatten\dut.$procdff$959 ($dff) from module stepcheck (D = $flatten\dut.$procmux$852_Y, Q = \dut.bank[15].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1051 ($sdff) from module stepcheck (D = \wb_data, Q = \dut.bank[15].word).
+Setting constant 0-bit at position 0 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 1 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 2 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 3 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 4 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 5 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 6 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 7 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 8 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 9 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 10 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 11 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 12 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 13 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 14 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 15 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 16 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 17 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 18 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 19 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 20 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 21 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 22 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 23 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 24 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 25 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 26 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 27 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 28 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 29 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 30 on $procdff$956 ($dff) from module stepcheck.
+Setting constant 0-bit at position 31 on $procdff$956 ($dff) from module stepcheck.
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+Removed 51 unused cells and 60 unused wires.
+<suppressed ~53 debug messages>
+
+4.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+<suppressed ~3 debug messages>
+
+4.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stepcheck..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~122 debug messages>
+
+4.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stepcheck.
+    New ctrl vector for $pmux cell $procmux$779: { $flatten\dut.$build/negative.v:86$eq$299_Y $procmux$654_CMP $procmux$655_CMP $procmux$656_CMP $procmux$657_CMP $procmux$658_CMP $procmux$659_CMP $procmux$660_CMP $procmux$661_CMP $procmux$662_CMP $procmux$663_CMP $procmux$664_CMP $procmux$665_CMP $auto$opt_reduce.cc:137:opt_pmux$1055 $flatten\dut.$build/negative.v:79$eq$289_Y $flatten\dut.$build/negative.v:84$eq$297_Y $flatten\dut.$build/negative.v:83$eq$295_Y $flatten\dut.$build/negative.v:82$eq$294_Y $flatten\dut.$build/negative.v:81$eq$293_Y $flatten\dut.$build/negative.v:80$eq$292_Y }
+  Optimizing cells in module \stepcheck.
+Performed a total of 1 changes.
+
+4.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 461 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Removed a total of 0 cells.
+
+4.14. Executing OPT_SHARE pass.
+
+4.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+Removed 1 unused cells and 4 unused wires.
+<suppressed ~4 debug messages>
+
+4.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+
+4.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stepcheck..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~122 debug messages>
+
+4.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stepcheck.
+Performed a total of 0 changes.
+
+4.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stepcheck'.
+Computing hashes of 460 cells of `\stepcheck'.
+Finding duplicate cells in `\stepcheck'.
+Removed a total of 0 cells.
+
+4.22. Executing OPT_SHARE pass.
+
+4.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stepcheck..
+
+4.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stepcheck.
+
+4.26. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module stepcheck...
+Found and reported 0 problems.
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 460 cells to SAT database.
+No constraints for initial state found.
+
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 460 cells to SAT database.
+Import proof-constraint: \diff = 1'0
+Final proof equation: \diff = 1'0
+Import show expression: \clk
+Import show expression: \data
+Import show expression: \ins
+Import show expression: \reset
+Import show expression: \before_pc
+Import show expression: \diff
+Import show expression: \expected_pc
+Import show expression: \op
+
+Solving problem with 74808 variables and 212882 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name                        Dec       Hex                                 Bin
+  ---- -------------------------- ----------- --------- -----------------------------------
+  init \bad_bus                             0         0                                   0
+  init \check_pc                       217611     3520b                  110101001000001011
+  init \dut.bank[10].word                   0         0    00000000000000000000000000000000
+  init \dut.bank[11].word                   0         0    00000000000000000000000000000000
+  init \dut.bank[12].word                   0         0    00000000000000000000000000000000
+  init \dut.bank[13].word                   0         0    00000000000000000000000000000000
+  init \dut.bank[14].word                   0         0    00000000000000000000000000000000
+  init \dut.bank[15].word                   0         0    00000000000000000000000000000000
+  init \dut.bank[1].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[2].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[3].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[4].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[5].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[6].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[7].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[8].word                    0         0    00000000000000000000000000000000
+  init \dut.bank[9].word                    0         0    00000000000000000000000000000000
+  init \dut.pc                          44925      af7d                  001010111101111101
+  init \next_state [127:96]        2067525119  7b3bedff    01111011001110111110110111111111
+  init \next_state [159:128]       -620795737  daff68a7    11011010111111110110100010100111
+  init \next_state [191:160]      -1053409986  c1363d3e    11000001001101100011110100111110
+  init \next_state [223:192]       -134480141  f7fbfef3    11110111111110111111111011110011
+  init \next_state [255:224]       -252414089  f0f47777    11110000111101000111011101110111
+  init \next_state [287:256]          -541057  fff7be7f    11111111111101111011111001111111
+  init \next_state [319:288]          -139269  fffddffb    11111111111111011101111111111011
+  init \next_state [351:320]       -281590665  ef374477    11101111001101110100010001110111
+  init \next_state [383:352]         -4195401  ffbffbb7    11111111101111111111101110110111
+  init \next_state [415:384]        -11311121  ff5367ef    11111111010100110110011111101111
+  init \next_state [447:416]        -34865505  fdebfe9f    11111101111010111111111010011111
+  init \next_state [479:448]       1033365752  3d97e8f8    00111101100101111110100011111000
+  init \next_state [511:480]        -16778241  fefffbff    11111110111111111111101111111111
+  init \next_state [63:32]         -100771857  f9fe57ef    11111001111111100101011111101111
+  init \next_state [95:64]         -337781765  ebdddbfb    11101011110111011101101111111011
+  ---- -------------------------- ----------- --------- -----------------------------------
+     1 \before_pc                       44925      af7d                  001010111101111101
+     1 \clk                                 0         0                                   0
+     1 \data                      -1610764440  9ffdaf68    10011111111111011010111101101000
+     1 \diff                                1         1                                   1
+     1 \expected_pc                    217611     3520b                  110101001000001011
+     1 \ins                         127664641   79c0201    00000111100111000000001000000001
+     1 \op                                  7         7                            00000111
+     1 \reset                               0         0                                   0
+  ---- -------------------------- ----------- --------- -----------------------------------
+     2 \before_pc                         512       200                  000000001000000000
+     2 \clk                                 0         0                                   0
+     2 \data                                0         0    00000000000000000000000000000000
+     2 \diff                                1         1                                   1
+     2 \expected_pc                       513       201                  000000001000000001
+     2 \ins                       -1922608891  8d675105    10001101011001110101000100000101
+     2 \op                                141        8d                            10001101
+     2 \reset                               0         0                                   0
+
+End of script. Logfile hash: 26a34de50f, time: 0.88s, user: 0.88s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 75% 1x sat (0 sec), 4% 3x read_verilog (0 sec), ...

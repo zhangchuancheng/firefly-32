@@ -1,0 +1,25 @@
+{
+  "count": {
+    "and": 11602,
+    "not": 9006,
+    "dff": 498
+  },
+  "start": 566,
+  "size": 21174,
+  "ports": {
+    "clk": 1,
+    "reset": 1,
+    "ins": 32,
+    "data": 32,
+    "pc": 18,
+    "addr": 18,
+    "store": 32,
+    "wr": 1,
+    "halt": 1,
+    "illegal": 1,
+    "writeback": 1,
+    "dest": 4,
+    "result": 32,
+    "pcnext": 18
+  }
+}

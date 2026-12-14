@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1f2f6">
+<title>萤火 32 · 一台会编译自己的电脑</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <button class="brand" id="logo" aria-label="返回掌机">
+    <svg width="46" height="42" viewBox="0 0 46 42" aria-hidden="true">
+      <g fill="#262338"><path d="M12 2h5v5h-5zm17 0h5v5h-5zM17 7h12v4h4v6h4v5h-4v10h-5v5h-10v-5h-5V22H9v-5h4v-6h4z"/>
+      <path d="M3 12h7v4H6v6h5v5H2v-4H0v-8h3zm40 0h-7v4h4v6h-5v5h9v-4h2v-8h-3z"/></g>
+      <path d="M17 23h12v8h-4v3h-5v-3h-3z" fill="#ffbd23"/><path d="M17 13h4v5h-4zm8 0h4v5h-4z" fill="#fff"/>
+    </svg><strong>萤火 <b>32</b></strong>
+  </button>
+  <nav aria-label="工作区">
+    <button data-tab="play"><i data-icon="game"></i>掌机</button>
+    <button data-tab="edit"><i data-icon="code"></i>编程台</button>
+    <button data-tab="chip"><i data-icon="chip"></i>处理器</button>
+    <button data-tab="boot"><i data-icon="loop"></i>自举实验</button>
+    <button data-tab="nest"><i data-icon="nest"></i>机中机</button>
+  </nav>
+  <div class="right"><button id="sound" title="开启声音" aria-label="开启声音"><i data-icon="silent"></i></button><button id="guide"><i data-icon="book"></i><span>使用手册</span></button></div>
+</header>
+<main>
+<section id="play" class="workspace">
+  <div id="portable">
+    <div class="console">
+      <div class="wing leftWing">
+        <div class="model">FF<span>·</span>32<span class="powerled"></span></div>
+        <div id="dpad">
+          <div class="cross"></div>
+          <button class="up" data-key="4" aria-label="向上跳"><span>▲</span></button>
+          <button class="west" data-key="1" aria-label="向左走"><span>◀</span></button>
+          <button class="east" data-key="2" aria-label="向右走"><span>▶</span></button>
+          <button class="south" data-key="8" aria-label="留下回声"><span>▼</span></button>
+          <b></b>
+        </div>
+        <div class="switches">
+          <div><button id="reset" aria-label="重开本关" title="重开本关 · R"></button><span>重开</span></div>
+          <div><button id="pause" aria-label="暂停" title="暂停或继续 · P"></button><span>暂停</span></div>
+        </div>
+      </div>
+      <div class="bezel" id="bezel">
+        <div class="screenHead">
+          <div class="cartName"><i data-icon="moon"></i>回声灯塔</div>
+          <div class="level">
+            <button id="prev" aria-label="上一关"><i data-icon="prev"></i></button>
+            <button id="levelTitle">01　暮色码头</button>
+            <button id="next" aria-label="下一关"><i data-icon="next"></i></button>
+          </div>
+          <div class="stars" aria-label="收集星光"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></div>
+        </div>
+        <div id="glass">
+          <canvas id="display" width="320" height="180" aria-label="回声灯塔游戏画面"></canvas>
+          <div id="overlay" hidden>
+            <div id="card">
+              <div id="heroStars"></div>
+              <h2></h2>
+              <p></p>
+              <button class="action" id="go"></button>
+            </div>
+          </div>
+          <div id="pilot" hidden>演示中　·　按方向键接手</div>
+        </div>
+        <div class="screenFoot">
+          <button class="demo" id="show"><i data-icon="film"></i><span>演示通关</span></button>
+          <div class="echo"><i data-icon="echo"></i><span id="ghosts">回声 0 / 2</span></div>
+          <div class="screenActions">
+            <button id="showCode" title="查看游戏源码" aria-label="查看游戏源码"><i data-icon="code"></i></button>
+            <button id="big" title="切换大屏" aria-label="切换大屏"><i data-icon="full"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="wing rightWing">
+        <div class="grooves"><b></b><b></b><b></b></div>
+        <div class="ab">
+          <div class="keyA"><button data-key="4" aria-label="跳跃">A</button><span>跳跃</span></div>
+          <div class="keyB"><button data-key="8" aria-label="留下回声">B</button><span>回声</span></div>
+        </div>
+        <div class="vent"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+      <div class="screw s1"></div><div class="screw s2"></div><div class="screw s3"></div><div class="screw s4"></div>
+    </div>
+    <div class="mobileControls"><button data-key="1" aria-label="左移">◀</button><button data-key="2" aria-label="右移">▶</button><button id="mPause">暂停</button><button id="mReset">重开</button><button data-key="8">回声</button><button data-key="4">跳跃</button></div>
+    <div class="below">
+      <span class="mission" id="hint"></span>
+      <span class="bindings"><kbd>←</kbd><kbd>→</kbd> 移动　<kbd>空格</kbd> 跳跃　<kbd>X</kbd> 留下回声</span>
+    </div>
+  </div>
+</section>
+<section class="workspace page" id="edit" hidden>
+  <div class="heading"><div><h1>编程台</h1><p id="compilerName">在萤火上编译，再交给同一台处理器运行。</p></div>
+    <div class="row"><select id="sample" aria-label="选择示例"></select><button class="quiet" id="reloadCode" title="恢复这份示例"><i data-icon="reset"></i>还原</button>
+    <button id="build" class="action" title="Ctrl + Enter"><i data-icon="run"></i>编译运行</button></div>
+  </div>
+  <div class="studio">
+    <div class="editor panel">
+      <div class="bar"><span><i data-icon="file"></i><b id="filename">nebula.gl</b><b id="dirty"></b></span><span id="loc"></span><button id="saveSrc" title="下载源文件"><i data-icon="save"></i>保存源码</button></div>
+      <div class="writing">
+        <pre id="numbers" aria-hidden="true"></pre>
+        <pre id="colors" aria-hidden="true"></pre>
+        <textarea id="src" aria-label="Glow 源代码" spellcheck="false" wrap="off" autocorrect="off" autocapitalize="off"></textarea>
+      </div>
+    </div>
+    <div class="monitor panel">
+      <div class="bar"><span><i data-icon="screen"></i><b>运行结果</b></span><button id="stop"><i data-icon="pause"></i><span>暂停</span></button></div>
+      <div class="preview"><canvas id="preview" width="320" height="180"></canvas><strong id="retValue" hidden></strong></div>
+      <div class="output">
+        <div><span class="live"></span><b id="outStatus"></b></div>
+        <pre id="output"></pre>
+        <div class="row"><button id="debug" class="quiet"><i data-icon="chip"></i>逐条调试</button><button class="quiet" id="binary"><i data-icon="save"></i>保存机器码</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="workspace page" id="chip" hidden>
+  <div class="heading"><div><h1>打开处理器</h1><p>每个小格对应一个真实的逻辑门。黄色为 1，深色为 0。</p></div>
+    <div class="row"><select id="target" aria-label="调试程序"></select><button id="resetChip" class="quiet" title="复位处理器"><i data-icon="reset"></i>复位</button></div>
+  </div>
+  <div class="debugger">
+    <div class="panel silicon">
+      <div class="bar"><span><b id="clock">第 0 拍</b></span><span id="verified"></span><button id="flip" title="在副本中翻转选中门一次">翻转一扇门</button></div>
+      <div class="die"><canvas width="736" height="448" id="matrix" aria-label="逻辑门当前输出"></canvas></div>
+      <div class="probe"><span id="pin"></span><span id="ones"></span></div>
+      <div class="row controls">
+        <button id="back" class="quiet"><i data-icon="prev"></i>回退</button>
+        <button id="step" class="action"><i data-icon="step"></i>单步</button>
+        <button id="runChip" class="quiet"><i data-icon="run"></i><span>连跑</span></button>
+        <select id="rate" aria-label="每秒时钟周期"><option value="3">3 Hz</option><option value="40">40 Hz</option><option value="500">500 Hz</option><option value="2400">2.4 kHz</option></select>
+      </div>
+    </div>
+    <div class="panel logpanel">
+      <div class="bar"><span><i data-icon="chip"></i><b>指令与寄存器</b></span><button id="format">十进制</button></div>
+      <div class="ins"><div class="pc"><span id="address"></span><span id="raw"></span></div>
+        <b id="inst"></b><div id="meaning"></div>
+        <div id="sourceLine"></div>
+      </div>
+      <div id="regs"></div>
+      <div class="peek"><label for="where">内存地址</label><input id="where" type="number" min="0" max="262143" value="40960"><code id="val"></code></div>
+      <div id="checkResult"></div>
+    </div>
+  </div>
+</section>
+<section class="workspace page" id="boot" hidden>
+  <div class="heading"><div><h1>一台会编译自己的电脑</h1><p>给它一份编译器源码，让它用刚刚生成的程序再编译一遍。</p></div>
+    <div class="row"><button id="bootSource" class="quiet"><i data-icon="code"></i>看源码</button><button class="action" id="redo"><i data-icon="reset"></i>重新自举</button></div>
+  </div>
+  <div id="proof" class="panel">
+    <div id="chain"></div>
+    <div class="finger"><span id="verdict"></span><code id="sha"></code></div>
+  </div>
+  <div class="splitProof">
+    <div class="panel experiment">
+      <h2>教编译器一种新语法</h2>
+      <p>试着把 <code>#</code> 定义成平方。原版会报错，升级后它会在自己的代码里用上这个符号。</p>
+      <div class="snippet"><code>ret #12 + #5;</code><b id="guess">未执行</b></div>
+      <ol id="progress"></ol>
+      <div class="row"><button class="action" id="upgrade">运行升级实验</button><button class="quiet" id="tryNew" hidden>试写新语法</button></div>
+    </div>
+    <div class="panel lab">
+      <h2>让逻辑门再算一遍</h2>
+      <p>下面是本机离线复验的记录。页面内的自举会重新计算，上亿周期的硬件测试使用已保存的结果。</p>
+      <div id="facts"></div>
+      <button id="evidence" class="quiet"><i data-icon="file"></i>查看硬件记录</button>
+    </div>
+  </div>
+</section>
+<section class="workspace page" id="nest" hidden>
+  <div class="heading"><div><h1>在电脑里再造一台电脑</h1>
+    <p>用 Glow 写一台萤火 32，让它运行另一份自己。每一层都在取指、运算、写回。</p></div>
+    <button class="quiet" id="mirrorCode"><i data-icon="code"></i>打开处理器源码</button>
+  </div>
+  <div class="mirrors">
+    <div class="panel chamber">
+      <div id="layers"></div>
+      <div class="through"><div id="fill"></div></div>
+      <div class="probe"><span id="ruler"></span><span id="percent">0%</span></div>
+    </div>
+    <div class="panel route">
+      <h2>最里面那台做什么</h2>
+      <div class="choices">
+        <button data-job="deep"><strong>四层电脑算阶乘</strong><small>第二、三层由上一层复制解释器生成</small></button>
+        <button data-job="boot"><strong>两层电脑编译自己</strong><small>逐字比较内层产物和原版 Glow 编译器</small></button>
+        <button data-job="quick"><strong>三层电脑算阶乘</strong><small>少套一层，对比外面要少跑多少拍</small></button>
+      </div>
+      <label id="numberLine">求几的阶乘 <select aria-label="阶乘参数" id="factor"></select></label>
+      <div class="row">
+        <button id="mirrorGo" class="action"><i data-icon="run"></i><span>启动实验</span></button>
+        <button id="mirrorReset" class="quiet"><i data-icon="reset"></i>复位</button>
+      </div>
+      <div id="answer" role="status"></div>
+      <p id="explain"></p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="loading">萤火正在编译自己的第一份程序…</div>
+<div id="notice" role="status" hidden></div>
+<dialog id="dialog"><div class="bar"><h2></h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div><article></article></dialog>
+<!--PROGRAM-->
+</body></html>

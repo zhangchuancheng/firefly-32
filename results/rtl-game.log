@@ -1,0 +1,7 @@
+stage 1 matched frames=106 cycles=6653996 stars=3 won=1 falls=0
+stage 2 matched frames=205 cycles=18510908 stars=3 won=1 falls=0
+stage 3 matched frames=153 cycles=13695541 stars=3 won=1 falls=0
+stage 4 matched frames=202 cycles=22724181 stars=3 won=1 falls=0
+stage 5 matched frames=314 cycles=29028104 stars=3 won=1 falls=0
+stage 6 matched frames=280 cycles=27250716 stars=3 won=1 falls=0
+PASS game  cycles=117863446  frameHashes=1260  RGB words compared=72576000  RAM words compared=330301440

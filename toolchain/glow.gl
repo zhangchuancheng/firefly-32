@@ -1,0 +1,354 @@
+// Glow compiler for Firefly-32. This file is written entirely in its own language.
+// Input: one UTF-8 byte per word. Output: instructions and source line numbers.
+def SRC = 65536;
+def OUT = 131072;
+def MAP = 163840;
+def HASH = 196608;
+def SYMBOLS = 198656;
+def SP = 13;
+def FP = 14;
+def LR = 15;
+def ID = 1;
+def NUM = 2;
+var pos;
+var line;
+var tok;
+var val;
+var sym;
+var top;
+var pc;
+var epoch;
+var argc;
+var locals;
+var globals;
+var entry;
+var depth;
+
+fn fail(n) {
+  ram[262140] = pos - SRC;
+  ram[262141] = line;
+  ram[262142] = n;
+  stop;
+}
+fn enter() {
+  depth = depth + 1;
+  if (depth > 120) { fail(13); }
+}
+fn leave() { depth = depth - 1; }
+
+fn alpha(c) {
+  ret ((c >= 97) & (c <= 122)) | ((c >= 65) & (c <= 90)) | (c == 95);
+}
+fn digit(c) { ret (c >= 48) & (c <= 57); }
+
+// Names are interned using chained hash buckets. Always compare bytes on collisions.
+fn intern(p,n,h) {
+  var bucket = HASH + (h & 2047);
+  var s = ram[bucket];
+  loop (s != 0) {
+    if (ram[s+7] == n) {
+      var q = ram[s];
+      var i = 0;
+      loop ((i < n) & (ram[p+i] == ram[q+i])) { i = i + 1; }
+      if (i == n) { ret s; }
+    }
+    s = ram[s+1];
+  }
+  s = top;
+  top = top + 8;
+  if (top >= 248000) { fail(10); }
+  ram[s] = p;
+  ram[s+1] = ram[bucket];
+  ram[bucket] = s;
+  ram[s+7] = n;
+  ret s;
+}
+fn scan() {
+  var c = ram[pos];
+  loop (1) {
+    loop ((c > 0) & (c <= 32)) {
+      if (c == 10) { line = line+1; }
+      pos = pos+1;
+      c = ram[pos];
+    }
+    if ((c == '/') & (ram[pos+1] == '/')) {
+      loop ((c != 0) & (c != 10)) { pos = pos+1; c = ram[pos]; }
+    } else {
+      if (c == 0) { tok = 0; ret 0; }
+      if (digit(c)) {
+        val = 0;
+        loop (digit(c)) {
+          val = val*10+c-48;
+          pos = pos+1; c = ram[pos];
+        }
+        tok = NUM;
+        ret 0;
+      }
+      if (c == 39) {
+        pos = pos+1;
+        var k = 0;
+        val = 0;
+        loop (ram[pos] != 39) {
+          if ((k == 4) | (ram[pos] < 32) | (ram[pos] > 126)) { fail(1); }
+          val = (val<<8) | ram[pos]; k = k+1; pos = pos+1;
+        }
+        if (k == 0) { fail(1); }
+        pos = pos+1; tok = NUM; ret 0;
+      }
+      if (alpha(c)) {
+        var start = pos;
+        var hash = 0;
+        var name = 0;
+        loop (alpha(c) | digit(c)) {
+          name = (name << 8) | c;
+          hash = hash*131 + c;
+          pos = pos+1; c = ram[pos];
+        }
+        if (pos-start <= 4) {
+          if ((name == 'fn') | (name == 'def') | (name == 'var') | (name == 'if') |
+              (name == 'else') | (name == 'loop') | (name == 'ret') |
+              (name == 'ram') | (name == 'stop')) { tok = name; ret 0; }
+        }
+        tok = ID; sym = intern(start,pos-start,hash);
+        if (((pos-start) == 4) & (name == 'main')) { entry = sym; }
+        ret 0;
+      }
+      if (c >= 127) { fail(1); }
+      tok = c; pos = pos+1;
+      var d = ram[pos];
+      if (((c == '<') | (c == '>')) & (c == d)) {
+        tok = (c << 8) | d; pos = pos+1;
+        if ((tok == '>>') & (ram[pos] == '>')) { tok = '>>>'; pos = pos+1; }
+      } else {
+        if (((c == '<') | (c == '>') | (c == '!') | (c == '=')) & (d == '=')) {
+          tok = (c << 8) | d; pos = pos+1;
+        }
+      }
+      ret 0;
+    }
+  }
+}
+fn need(t) { if (tok != t) { fail(3); } scan(); }
+fn ident() {
+  if (tok != ID) { fail(2); }
+  var s = sym; scan(); ret s;
+}
+fn emit(w) {
+  if (pc >= 32768) { fail(9); }
+  ram[OUT+pc] = w;
+  ram[MAP+pc] = line;
+  pc = pc+1;
+  ret pc-1;
+}
+fn instruction(op,d,a,b) {
+  ret emit((op<<24) | (d<<20) | (a<<16) | (b & 65535));
+}
+fn literal(n) {
+  if ((n >= -524288) & (n < 524288)) {
+    emit((1<<24) | (1<<20) | (n & 1048575));
+  } else {
+    instruction(2,1,0,n>>>16); instruction(4,1,1,n);
+  }
+}
+fn push() { instruction(6,1,SP,0); instruction(3,SP,SP,1); }
+fn pop() { instruction(3,SP,SP,-1); instruction(5,2,SP,0); }
+fn patch(at) { ram[OUT+at] = (ram[OUT+at] & 4293918720) | pc; }
+fn getvar(s,store) {
+  if (ram[s+5] == epoch) { instruction(5+store,1,FP,ram[s+6]); ret 0; }
+  if (ram[s+2] == 2) {
+    emit((1<<24) | (3<<20) | ram[s+3]); instruction(5+store,1,3,0);
+    ret 0;
+  }
+  if ((store == 0) & (ram[s+2] == 1)) { literal(ram[s+3]); ret 0; }
+  fail(5);
+}
+fn local(s,slot) {
+  if (ram[s+5] == epoch) { fail(6); }
+  ram[s+5] = epoch; ram[s+6] = slot;
+}
+fn call(s) {
+  need('(');
+  var count = 0;
+  if (tok != ')') {
+    loop (tok != ')') {
+      expr(1); push(); count=count+1;
+      if (tok != ')') { need(','); if (tok == ')') { fail(4); } }
+    }
+  }
+  need(')');
+  var kind=ram[s+2];
+  if (kind == 0) { ram[s+2]=3; ram[s+4]=count; }
+  if ((kind == 1) | (kind == 2)) { fail(15); }
+  if (ram[s+4] != count) { fail(7); }
+  var q=emit((9<<24) | (LR<<20) | ram[s+3]);
+  if (kind != 4) { ram[s+3]=q; }
+}
+fn prec(t) {
+  if (t == '|') { ret 1; }
+  if (t == '^') { ret 2; }
+  if (t == '&') { ret 3; }
+  if ((t == '==') | (t == '!=')) { ret 4; }
+  if ((t == '<') | (t == '>') | (t == '<=') | (t == '>=')) { ret 5; }
+  if ((t == '<<') | (t == '>>') | (t == '>>>')) { ret 6; }
+  if ((t == '+') | (t == '-')) { ret 7; }
+  if (t == '*') { ret 8; }
+  ret 0;
+}
+fn opcode(t) {
+  if (t == '+') { ret 16; }
+  if (t == '-') { ret 17; }
+  if (t == '&') { ret 18; }
+  if (t == '|') { ret 19; }
+  if (t == '^') { ret 20; }
+  if (t == '<<') { ret 21; }
+  if (t == '>>>') { ret 22; }
+  if (t == '>>') { ret 23; }
+  if (t == '==') { ret 24; }
+  if (t == '!=') { ret 25; }
+  if (t == '<') { ret 26; }
+  if (t == '<=') { ret 27; }
+  if (t == '>') { ret 28; }
+  if (t == '>=') { ret 29; }
+  ret 30;
+}
+fn atom() {
+  if (tok == NUM) { literal(val); scan(); ret 0; }
+  if (tok == ID) {
+    var s=ident();
+    if (tok == '(') { call(s); } else { getvar(s,0); }
+    ret 0;
+  }
+  if (tok == 'ram') {
+    scan(); need('['); expr(1); need(']'); instruction(5,1,1,0); ret 0;
+  }
+  if (tok == '(') { scan(); expr(1); need(')'); ret 0; }
+  if (tok == '-') { scan(); expr(10); instruction(17,1,0,1<<12); ret 0; }
+  if (tok == '!') { scan(); expr(10); instruction(24,1,1,0); ret 0; }
+  fail(4);
+}
+fn expr(min) {
+  enter(); atom();
+  var level = prec(tok);
+  loop (level >= min) {
+    var op = opcode(tok);
+    scan();
+    var start=pc;
+    push(); expr(level+1);
+    // A one-word right operand can be loaded directly into r2.
+    var w=ram[OUT+start+2];
+    var code=w>>>24;
+    if ((pc == start+3) & ((code == 1) | (code == 5))) {
+      pc=start;
+      if ((code == 1) & ((w & 1048575) < 32768) & (op == 16)) {
+        instruction(3,1,1,w);
+      } else {
+        emit(w+(1<<20)); instruction(op,1,1,2<<12);
+      }
+    } else {
+      pop(); instruction(op,1,2,1<<12);
+    }
+    level=prec(tok);
+  }
+  leave();
+}
+fn restore() {
+  instruction(5,LR,FP,0); instruction(3,SP,FP,-argc);
+  instruction(5,FP,FP,1); instruction(10,LR,0,0);
+}
+fn statement() {
+  if (tok == 'if') {
+    scan(); need('('); expr(1); need(')');
+    var no=instruction(7,1,0,0);
+    block();
+    if (tok == 'else') {
+      scan(); var end=instruction(9,0,0,0);
+      patch(no); block(); patch(end);
+    } else { patch(no); }
+    ret 0;
+  }
+  if (tok == 'loop') {
+    var begin=pc;
+    scan(); need('('); expr(1); need(')');
+    var done=instruction(7,1,0,0); block();
+    emit((9<<24) | begin); patch(done); ret 0;
+  }
+  if (tok == 'ret') { scan(); expr(1); restore(); need(';'); ret 0; }
+  if (tok == 'stop') { scan(); emit(0); need(';'); ret 0; }
+  if (tok == 'ram') {
+    scan(); need('['); expr(1); need(']'); need('=');
+    push(); expr(1); pop(); instruction(6,1,2,0); need(';'); ret 0;
+  }
+  if (tok == 'var') {
+    scan(); var v=ident(); local(v,locals+2); locals=locals+1;
+    if (locals > 1024) { fail(10); }
+    need('='); expr(1); getvar(v,1); need(';'); ret 0;
+  }
+  if (tok == ID) {
+    var s=ident();
+    if (tok == '(') { call(s); }
+    else { need('='); expr(1); getvar(s,1); }
+    need(';'); ret 0;
+  }
+  fail(14);
+}
+fn block() {
+  enter(); need('{');
+  loop (tok != '}') { if (tok == 0) { fail(3); } statement(); }
+  need('}'); leave();
+}
+fn function() {
+  scan(); var s=ident();
+  var kind=ram[s+2];
+  if ((kind != 0) & (kind != 3)) { fail(6); }
+  epoch=epoch+1; argc=0; locals=0;
+  need('(');
+  loop (tok != ')') {
+    if (argc >= 128) { fail(10); }
+    ram[249000+argc]=ident(); argc=argc+1;
+    if (tok != ')') { need(','); if (tok == ')') { fail(2); } }
+  }
+  need(')');
+  var i=0;
+  loop (i < argc) { local(ram[249000+i],i-argc); i=i+1; }
+  if ((kind == 3) & (ram[s+4] != argc)) { fail(7); }
+  var ref=ram[s+3];
+  loop (ref != 0) {
+    var prev=ram[OUT+ref] & 1048575;
+    patch(ref); ref=prev;
+  }
+  ram[s+2]=4; ram[s+3]=pc; ram[s+4]=argc;
+  instruction(6,LR,SP,0); instruction(6,FP,SP,1); instruction(3,FP,SP,0);
+  var frame=instruction(3,SP,SP,0);
+  block();
+  ram[OUT+frame]=ram[OUT+frame] | (locals+2);
+  literal(0); restore();
+}
+fn main() {
+  pos=SRC; line=1; pc=0; epoch=0; depth=0; top=SYMBOLS;
+  globals=32768; entry=0;
+  scan(); emit((1<<24) | (SP<<20) | 40960); instruction(9,LR,0,0); emit(0);
+  loop (tok != 0) {
+    if (tok == 'fn') { function(); }
+    else {
+      var kind=tok;
+      if ((kind != 'def') & (kind != 'var')) { fail(14); }
+      scan(); var s=ident();
+      if (ram[s+2] != 0) { fail(6); }
+      if (kind == 'var') {
+        if (globals >= 40960) { fail(10); }
+        ram[s+2]=2; ram[s+3]=globals; globals=globals+1;
+      } else {
+        need('=');
+        if (tok != NUM) { fail(12); }
+        ram[s+2]=1; ram[s+3]=val; scan();
+      }
+      need(';');
+    }
+  }
+  var j=SYMBOLS;
+  loop (j < top) { if (ram[j+2] == 3) { fail(8); } j=j+8; }
+  if ((entry == 0) | (ram[entry+2] != 4) | (ram[entry+4] != 0)) { fail(11); }
+  ram[OUT+1]=(9<<24) | (LR<<20) | ram[entry+3];
+  ram[262143]=pc;
+  ret pc;
+}

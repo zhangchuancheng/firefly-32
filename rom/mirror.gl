@@ -1,0 +1,66 @@
+// 萤火里的萤火。每层把里面那台机器的地址向后平移 16384 个字。
+// 限定实验程序共用这块内存。地址溢出由外部 CPU 的 18 位地址总线截断。
+// R 是子机寄存器组，C 记录准备复制几次、解释器字数、子机时钟和 PC。
+def BASE = 16384;
+def R = 3000;
+def C = 3040;
+def MASK = 262143;
+
+fn main() {
+  if (ram[C] > 1) {
+    var i = 0;
+    loop (i < ram[C+1]) {
+      ram[BASE+i] = ram[i];
+      i = i+1;
+    }
+    ram[BASE+C] = ram[C]-1;
+    ram[BASE+C+1] = i;
+  }
+  var pc = 0;
+  var n = 0;
+  loop (1) {
+    var w = ram[BASE+pc];
+    var op = w >>> 24;
+    var d = R + ((w >> 20) & 15);
+    var a = ram[R+((w >> 16) & 15)];
+    var next = (pc+1) & MASK;
+    n = n+1;
+    ram[C+2] = n;
+    ram[C+3] = pc;
+    if (op <= 10) {
+      var s = (w << 16) >> 16;
+      if (op == 0) { ret ram[R+1]; }
+      if (op == 1) { ram[d] = (w << 12) >> 12; }
+      if (op == 2) { ram[d] = w << 16; }
+      if (op == 3) { ram[d] = a + s; }
+      if (op == 4) { ram[d] = a | (w & 65535); }
+      if (op == 5) { ram[d] = ram[BASE+a+s]; }
+      if (op == 6) { ram[BASE+a+s] = ram[d]; }
+      if ((op == 7) & (ram[d] == 0)) { next = w & MASK; }
+      if ((op == 8) & (ram[d] != 0)) { next = w & MASK; }
+      if (op == 9) { ram[d] = next; next = w & MASK; }
+      if (op == 10) { next = ram[d] & MASK; }
+    } else {
+      if ((op < 16) | (op > 30)) { ram[C+4] = op; stop; }
+      var b = ram[R+((w >> 12) & 15)];
+      if (op == 16) { ram[d] = a + b; }
+      if (op == 17) { ram[d] = a - b; }
+      if (op == 18) { ram[d] = a & b; }
+      if (op == 19) { ram[d] = a | b; }
+      if (op == 20) { ram[d] = a ^ b; }
+      if (op == 21) { ram[d] = a << b; }
+      if (op == 22) { ram[d] = a >>> b; }
+      if (op == 23) { ram[d] = a >> b; }
+      if (op == 24) { ram[d] = a == b; }
+      if (op == 25) { ram[d] = a != b; }
+      if (op == 26) { ram[d] = a < b; }
+      if (op == 27) { ram[d] = a <= b; }
+      if (op == 28) { ram[d] = a > b; }
+      if (op == 29) { ram[d] = a >= b; }
+      if (op == 30) { ram[d] = a * b; }
+    }
+    ram[R] = 0;
+    pc = next;
+  }
+  ret 0;
+}

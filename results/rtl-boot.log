@@ -1,0 +1,5 @@
+matched 500000
+matched 1000000
+matched 1500000
+matched 2000000
+PASS boot  cycles=2102867  regWrites=1661213  stores=311533  frames=0  wordsCompared=262144  seconds=0.404785

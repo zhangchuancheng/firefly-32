@@ -1,0 +1,14 @@
+{
+  "name": "firefly-32",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "bootstrap": "python toolchain/seed.py && node toolchain/bootstrap.mjs",
+    "art": "node rom/art.mjs",
+    "rom": "node rom/assemble.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {"esbuild":"0.28.2"}
+}

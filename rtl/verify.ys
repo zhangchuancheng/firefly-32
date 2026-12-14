@@ -1,0 +1,18 @@
+read_verilog rtl/f32.v rtl/proof.v
+prep -top obligation -flatten
+sat -verify -prove diff 0 -show-inputs -show-outputs
+design -reset
+read_verilog rtl/f32.v
+prep -top firefly
+write_cxxrtl -O6 -g0 build/core.cc
+design -reset
+read_verilog rtl/f32.v
+synth -top firefly -flatten -noabc
+# Lower enable and reset logic to muxes before reducing to AND/NOT.
+dffunmap
+abc -g AND
+aigmap
+clean
+check -assert
+stat
+write_json build/gates.json

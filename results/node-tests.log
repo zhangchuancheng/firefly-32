@@ -1,0 +1,21 @@
+
+> firefly-32@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ seed to native fixed point, identical to the published executable digest (42.0892ms)
+✔ 12,288 unrelated chip states including every opcode, bad instructions, rd=0 and PC wrap (1884.0321ms)
+✔ time travel restores stack, PC, memory mapped I/O and sound, then replays (108.0499ms)
+✔ one bit upset on the PC input changes the next fetch without affecting the live machine (5.499ms)
+✔ 1,024 generated expression trees vs an independent signed BigInt oracle (129.745ms)
+✔ error diagnostics, arity, precedence, shadowing and ASCII literal limits (3.0725ms)
+✔ compiler evolves, accepts its own new syntax and evaluates operands just once (38.0432ms)
+✔ no child interpreter provided, the outer program must create it and return 12! (26.3076ms)
+✔ recompile original cartridge and replay all 6 tapes, all 18 stars, no falls (657.3217ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3003.9078

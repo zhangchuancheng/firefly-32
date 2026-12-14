@@ -1,0 +1,25 @@
+play [1440, 1440, 900]
+edit [1440, 1440, 910]
+chip [1440, 1440, 900]
+boot [1440, 1440, 933]
+nest [1440, 1440, 900]
+play [390, 390, 844]
+edit [390, 390, 1209]
+chip [390, 390, 1290]
+boot [390, 390, 1266]
+nest [390, 390, 1305]
+nested 10! = 3,628,800 最内层直接运行需要 246 拍。4 层嵌套让最外层跑了 928,911,254 拍，约为直接运行的 3,776,062 倍。每层都传回了相同结果。
+nested 12,672 字节完全相同 最内层直接运行需要 2,102,867 拍。2 层嵌套让最外层跑了 327,355,638 拍，约为直接运行的 156 倍。
+nested 12! = 479,001,600 最内层直接运行需要 294 拍。3 层嵌套让最外层跑了 7,114,311 拍，约为直接运行的 24,198 倍。每层都传回了相同结果。
+passed live nested compiler, 4 layers, custom 12!, pause/resume and inner emulator source
+passed editor compile, download, error and timeout paths
+passed debug probe, undo, full speed and RAM monitor
+passed compiler fixed point, extension, fresh expressions and new fixed point
+passed touch controls and width checks
+passed game stage 1
+passed game stage 2
+passed game stage 3
+passed game stage 4
+passed game stage 5
+passed game stage 6
+PASS · offline Edge 159.0.4402.55

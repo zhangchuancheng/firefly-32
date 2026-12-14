@@ -1,0 +1,2245 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `rtl/verify.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/f32.v
+Parsing Verilog input from `rtl/f32.v' to AST representation.
+Generating RTLIL representation for module `\chain32'.
+Generating RTLIL representation for module `\logic32'.
+Generating RTLIL representation for module `\firefly'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/proof.v
+Parsing Verilog input from `rtl/proof.v' to AST representation.
+Generating RTLIL representation for module `\obligation'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \obligation
+Used module:     \logic32
+Used module:         \chain32
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \obligation
+Used module:     \logic32
+Used module:         \chain32
+Removing unused module `\firefly'.
+Removed 1 unused modules.
+Mapping positional arguments of cell obligation.dut (logic32).
+Mapping positional arguments of cell logic32.u (chain32).
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $rtl/proof.v:7$proc$394 in module obligation.
+Marked 1 switch rules as full_case in process $rtl/f32.v:33$proc$235 in module logic32.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 47 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\obligation.$rtl/proof.v:7$proc$394'.
+     1/1: $1\refval[31:0]
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$264'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$262'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$260'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$258'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$256'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$254'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$252'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$250'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$248'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$246'.
+Creating decoders for process `\logic32.$rtl/f32.v:25$proc$245'.
+Creating decoders for process `\logic32.$rtl/f32.v:24$proc$244'.
+Creating decoders for process `\logic32.$rtl/f32.v:33$proc$235'.
+     1/1: $1\res[31:0]
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$222'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$218'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$214'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$210'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$206'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$202'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$198'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$194'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$190'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$186'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$182'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$178'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$174'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$170'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$166'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$162'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$158'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$154'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$150'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$146'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$142'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$138'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$134'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$130'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$126'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$122'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$118'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$114'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$110'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$106'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$102'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$98'.
+Creating decoders for process `\chain32.$rtl/f32.v:5$proc$97'.
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\obligation.\refval' from process `\obligation.$rtl/proof.v:7$proc$394'.
+No latch inferred for signal `\logic32.\r[5]' from process `\logic32.$rtl/f32.v:31$proc$264'.
+No latch inferred for signal `\logic32.\l[5]' from process `\logic32.$rtl/f32.v:30$proc$262'.
+No latch inferred for signal `\logic32.\r[4]' from process `\logic32.$rtl/f32.v:31$proc$260'.
+No latch inferred for signal `\logic32.\l[4]' from process `\logic32.$rtl/f32.v:30$proc$258'.
+No latch inferred for signal `\logic32.\r[3]' from process `\logic32.$rtl/f32.v:31$proc$256'.
+No latch inferred for signal `\logic32.\l[3]' from process `\logic32.$rtl/f32.v:30$proc$254'.
+No latch inferred for signal `\logic32.\r[2]' from process `\logic32.$rtl/f32.v:31$proc$252'.
+No latch inferred for signal `\logic32.\l[2]' from process `\logic32.$rtl/f32.v:30$proc$250'.
+No latch inferred for signal `\logic32.\r[1]' from process `\logic32.$rtl/f32.v:31$proc$248'.
+No latch inferred for signal `\logic32.\l[1]' from process `\logic32.$rtl/f32.v:30$proc$246'.
+No latch inferred for signal `\logic32.\r[0]' from process `\logic32.$rtl/f32.v:25$proc$245'.
+No latch inferred for signal `\logic32.\l[0]' from process `\logic32.$rtl/f32.v:24$proc$244'.
+No latch inferred for signal `\logic32.\res' from process `\logic32.$rtl/f32.v:33$proc$235'.
+No latch inferred for signal `\chain32.\c[32]' from process `\chain32.$rtl/f32.v:11$proc$222'.
+No latch inferred for signal `\chain32.\c[31]' from process `\chain32.$rtl/f32.v:11$proc$218'.
+No latch inferred for signal `\chain32.\c[30]' from process `\chain32.$rtl/f32.v:11$proc$214'.
+No latch inferred for signal `\chain32.\c[29]' from process `\chain32.$rtl/f32.v:11$proc$210'.
+No latch inferred for signal `\chain32.\c[28]' from process `\chain32.$rtl/f32.v:11$proc$206'.
+No latch inferred for signal `\chain32.\c[27]' from process `\chain32.$rtl/f32.v:11$proc$202'.
+No latch inferred for signal `\chain32.\c[26]' from process `\chain32.$rtl/f32.v:11$proc$198'.
+No latch inferred for signal `\chain32.\c[25]' from process `\chain32.$rtl/f32.v:11$proc$194'.
+No latch inferred for signal `\chain32.\c[24]' from process `\chain32.$rtl/f32.v:11$proc$190'.
+No latch inferred for signal `\chain32.\c[23]' from process `\chain32.$rtl/f32.v:11$proc$186'.
+No latch inferred for signal `\chain32.\c[22]' from process `\chain32.$rtl/f32.v:11$proc$182'.
+No latch inferred for signal `\chain32.\c[21]' from process `\chain32.$rtl/f32.v:11$proc$178'.
+No latch inferred for signal `\chain32.\c[20]' from process `\chain32.$rtl/f32.v:11$proc$174'.
+No latch inferred for signal `\chain32.\c[19]' from process `\chain32.$rtl/f32.v:11$proc$170'.
+No latch inferred for signal `\chain32.\c[18]' from process `\chain32.$rtl/f32.v:11$proc$166'.
+No latch inferred for signal `\chain32.\c[17]' from process `\chain32.$rtl/f32.v:11$proc$162'.
+No latch inferred for signal `\chain32.\c[16]' from process `\chain32.$rtl/f32.v:11$proc$158'.
+No latch inferred for signal `\chain32.\c[15]' from process `\chain32.$rtl/f32.v:11$proc$154'.
+No latch inferred for signal `\chain32.\c[14]' from process `\chain32.$rtl/f32.v:11$proc$150'.
+No latch inferred for signal `\chain32.\c[13]' from process `\chain32.$rtl/f32.v:11$proc$146'.
+No latch inferred for signal `\chain32.\c[12]' from process `\chain32.$rtl/f32.v:11$proc$142'.
+No latch inferred for signal `\chain32.\c[11]' from process `\chain32.$rtl/f32.v:11$proc$138'.
+No latch inferred for signal `\chain32.\c[10]' from process `\chain32.$rtl/f32.v:11$proc$134'.
+No latch inferred for signal `\chain32.\c[9]' from process `\chain32.$rtl/f32.v:11$proc$130'.
+No latch inferred for signal `\chain32.\c[8]' from process `\chain32.$rtl/f32.v:11$proc$126'.
+No latch inferred for signal `\chain32.\c[7]' from process `\chain32.$rtl/f32.v:11$proc$122'.
+No latch inferred for signal `\chain32.\c[6]' from process `\chain32.$rtl/f32.v:11$proc$118'.
+No latch inferred for signal `\chain32.\c[5]' from process `\chain32.$rtl/f32.v:11$proc$114'.
+No latch inferred for signal `\chain32.\c[4]' from process `\chain32.$rtl/f32.v:11$proc$110'.
+No latch inferred for signal `\chain32.\c[3]' from process `\chain32.$rtl/f32.v:11$proc$106'.
+No latch inferred for signal `\chain32.\c[2]' from process `\chain32.$rtl/f32.v:11$proc$102'.
+No latch inferred for signal `\chain32.\c[1]' from process `\chain32.$rtl/f32.v:11$proc$98'.
+No latch inferred for signal `\chain32.\c[0]' from process `\chain32.$rtl/f32.v:5$proc$97'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\obligation.$rtl/proof.v:7$proc$394'.
+Removing empty process `obligation.$rtl/proof.v:7$proc$394'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$264'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$262'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$260'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$258'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$256'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$254'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$252'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$250'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$248'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$246'.
+Removing empty process `logic32.$rtl/f32.v:25$proc$245'.
+Removing empty process `logic32.$rtl/f32.v:24$proc$244'.
+Found and cleaned up 1 empty switch in `\logic32.$rtl/f32.v:33$proc$235'.
+Removing empty process `logic32.$rtl/f32.v:33$proc$235'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$222'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$218'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$214'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$210'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$206'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$202'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$198'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$194'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$190'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$186'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$182'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$178'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$174'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$170'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$166'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$162'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$158'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$154'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$150'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$146'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$142'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$138'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$134'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$130'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$126'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$122'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$118'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$114'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$110'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$106'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$102'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$98'.
+Removing empty process `chain32.$rtl/f32.v:5$proc$97'.
+Cleaned up 2 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module obligation.
+<suppressed ~1 debug messages>
+Optimizing module logic32.
+<suppressed ~3 debug messages>
+Optimizing module chain32.
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module obligation...
+Checking module logic32...
+Checking module chain32...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module logic32.
+Deleting now unused module chain32.
+<suppressed ~2 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module obligation.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module obligation...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \obligation..
+Removed 0 unused cells and 195 unused wires.
+<suppressed ~1 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module obligation.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\obligation'.
+Computing hashes of 267 cells of `\obligation'.
+Finding duplicate cells in `\obligation'.
+Computing hashes of 247 cells of `\obligation'.
+Finding duplicate cells in `\obligation'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \obligation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~98 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \obligation.
+Performed a total of 0 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\obligation'.
+Computing hashes of 247 cells of `\obligation'.
+Finding duplicate cells in `\obligation'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \obligation..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module obligation.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \obligation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~98 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \obligation.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\obligation'.
+Computing hashes of 247 cells of `\obligation'.
+Finding duplicate cells in `\obligation'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \obligation..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module obligation.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 4) from port B of cell obligation.$flatten\dut.$rtl/f32.v:26$eq$233 ($eq).
+Removed top 3 bits (of 4) from port B of cell obligation.$flatten\dut.$procmux$439_CMP1 ($eq).
+Removed top 2 bits (of 4) from port B of cell obligation.$flatten\dut.$procmux$438_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell obligation.$flatten\dut.$procmux$437_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell obligation.$flatten\dut.$procmux$436_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell obligation.$flatten\dut.$procmux$435_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell obligation.$flatten\dut.$procmux$434_CMP0 ($eq).
+Removed top 31 bits (of 32) from wire obligation.$rtl/proof.v:21$ge$408_Y.
+Removed top 31 bits (of 32) from wire obligation.$rtl/proof.v:20$gt$407_Y.
+Removed top 31 bits (of 32) from wire obligation.$rtl/proof.v:19$le$406_Y.
+Removed top 31 bits (of 32) from wire obligation.$rtl/proof.v:18$lt$405_Y.
+Removed top 31 bits (of 32) from wire obligation.$rtl/proof.v:17$ne$404_Y.
+Removed top 31 bits (of 32) from wire obligation.$rtl/proof.v:16$eq$403_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \obligation..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module obligation.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\obligation'.
+Computing hashes of 247 cells of `\obligation'.
+Finding duplicate cells in `\obligation'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \obligation..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== obligation ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      227 wires
+     1382 wire bits
+      129 public wires
+      848 public wire bits
+        4 ports
+       69 port bits
+      247 cells
+        1   $add
+       65   $and
+       14   $eq
+        1   $ge
+        1   $gt
+        1   $le
+        1   $logic_and
+        4   $logic_not
+        1   $lt
+       11   $mux
+        2   $ne
+        1   $not
+       34   $or
+        2   $pmux
+        1   $reduce_bool
+        3   $reduce_or
+        2   $scopeinfo
+        1   $shl
+        1   $shr
+        1   $sshr
+        1   $sub
+       98   $xor
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module obligation...
+Found and reported 0 problems.
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 247 cells to SAT database.
+Import proof-constraint: \diff = 1'0
+Final proof equation: \diff = 1'0
+Import show expression: \a
+Import show expression: \b
+Import show expression: \fn
+Import show expression: \diff
+
+Solving problem with 7907 variables and 21904 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+5. Executing Verilog-2005 frontend: rtl/f32.v
+Parsing Verilog input from `rtl/f32.v' to AST representation.
+Generating RTLIL representation for module `\chain32'.
+Generating RTLIL representation for module `\logic32'.
+Generating RTLIL representation for module `\firefly'.
+Successfully finished Verilog frontend.
+
+6. Executing PREP pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \firefly
+Used module:     \logic32
+Used module:         \chain32
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \firefly
+Used module:     \logic32
+Used module:         \chain32
+Removed 0 unused modules.
+Mapping positional arguments of cell firefly.gates (logic32).
+Mapping positional arguments of cell logic32.u (chain32).
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $rtl/f32.v:62$proc$376 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:62$proc$376 in module firefly.
+Removed 1 dead cases from process $rtl/f32.v:61$proc$373 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:61$proc$373 in module firefly.
+Removed 1 dead cases from process $rtl/f32.v:60$proc$370 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:60$proc$370 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$366 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$363 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$360 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$357 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$354 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$351 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$348 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$345 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$342 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$339 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$336 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$333 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$330 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$327 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$324 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:33$proc$235 in module logic32.
+Removed a total of 3 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 66 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~34 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$393'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$392'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$391'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$390'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$389'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$388'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$387'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$386'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$385'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$384'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$383'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$382'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$381'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$380'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$379'.
+Creating decoders for process `\firefly.$rtl/f32.v:62$proc$376'.
+     1/1: $1$mem2reg_rd$\regs$rtl/f32.v:62$268_DATA[31:0]$378
+Creating decoders for process `\firefly.$rtl/f32.v:61$proc$373'.
+     1/1: $1$mem2reg_rd$\regs$rtl/f32.v:61$267_DATA[31:0]$375
+Creating decoders for process `\firefly.$rtl/f32.v:60$proc$370'.
+     1/1: $1$mem2reg_rd$\regs$rtl/f32.v:60$266_DATA[31:0]$372
+Creating decoders for process `\firefly.$rtl/f32.v:59$proc$369'.
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$366'.
+     1/1: $0\bank[15].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$363'.
+     1/1: $0\bank[14].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$360'.
+     1/1: $0\bank[13].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$357'.
+     1/1: $0\bank[12].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$354'.
+     1/1: $0\bank[11].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$351'.
+     1/1: $0\bank[10].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$348'.
+     1/1: $0\bank[9].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$345'.
+     1/1: $0\bank[8].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$342'.
+     1/1: $0\bank[7].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$339'.
+     1/1: $0\bank[6].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$336'.
+     1/1: $0\bank[5].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$333'.
+     1/1: $0\bank[4].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$330'.
+     1/1: $0\bank[3].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$327'.
+     1/1: $0\bank[2].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$324'.
+     1/1: $0\bank[1].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:93$proc$321'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$264'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$262'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$260'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$258'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$256'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$254'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$252'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$250'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$248'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$246'.
+Creating decoders for process `\logic32.$rtl/f32.v:25$proc$245'.
+Creating decoders for process `\logic32.$rtl/f32.v:24$proc$244'.
+Creating decoders for process `\logic32.$rtl/f32.v:33$proc$235'.
+     1/1: $1\res[31:0]
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$222'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$218'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$214'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$210'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$206'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$202'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$198'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$194'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$190'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$186'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$182'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$178'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$174'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$170'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$166'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$162'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$158'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$154'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$150'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$146'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$142'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$138'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$134'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$130'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$126'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$122'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$118'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$114'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$110'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$106'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$102'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$98'.
+Creating decoders for process `\chain32.$rtl/f32.v:5$proc$97'.
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\firefly.\regs[15]' from process `\firefly.$rtl/f32.v:91$proc$393'.
+No latch inferred for signal `\firefly.\regs[14]' from process `\firefly.$rtl/f32.v:91$proc$392'.
+No latch inferred for signal `\firefly.\regs[13]' from process `\firefly.$rtl/f32.v:91$proc$391'.
+No latch inferred for signal `\firefly.\regs[12]' from process `\firefly.$rtl/f32.v:91$proc$390'.
+No latch inferred for signal `\firefly.\regs[11]' from process `\firefly.$rtl/f32.v:91$proc$389'.
+No latch inferred for signal `\firefly.\regs[10]' from process `\firefly.$rtl/f32.v:91$proc$388'.
+No latch inferred for signal `\firefly.\regs[9]' from process `\firefly.$rtl/f32.v:91$proc$387'.
+No latch inferred for signal `\firefly.\regs[8]' from process `\firefly.$rtl/f32.v:91$proc$386'.
+No latch inferred for signal `\firefly.\regs[7]' from process `\firefly.$rtl/f32.v:91$proc$385'.
+No latch inferred for signal `\firefly.\regs[6]' from process `\firefly.$rtl/f32.v:91$proc$384'.
+No latch inferred for signal `\firefly.\regs[5]' from process `\firefly.$rtl/f32.v:91$proc$383'.
+No latch inferred for signal `\firefly.\regs[4]' from process `\firefly.$rtl/f32.v:91$proc$382'.
+No latch inferred for signal `\firefly.\regs[3]' from process `\firefly.$rtl/f32.v:91$proc$381'.
+No latch inferred for signal `\firefly.\regs[2]' from process `\firefly.$rtl/f32.v:91$proc$380'.
+No latch inferred for signal `\firefly.\regs[1]' from process `\firefly.$rtl/f32.v:91$proc$379'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$rtl/f32.v:62$268_DATA' from process `\firefly.$rtl/f32.v:62$proc$376'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$rtl/f32.v:61$267_DATA' from process `\firefly.$rtl/f32.v:61$proc$373'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$rtl/f32.v:60$266_DATA' from process `\firefly.$rtl/f32.v:60$proc$370'.
+No latch inferred for signal `\firefly.\regs[0]' from process `\firefly.$rtl/f32.v:59$proc$369'.
+No latch inferred for signal `\logic32.\r[5]' from process `\logic32.$rtl/f32.v:31$proc$264'.
+No latch inferred for signal `\logic32.\l[5]' from process `\logic32.$rtl/f32.v:30$proc$262'.
+No latch inferred for signal `\logic32.\r[4]' from process `\logic32.$rtl/f32.v:31$proc$260'.
+No latch inferred for signal `\logic32.\l[4]' from process `\logic32.$rtl/f32.v:30$proc$258'.
+No latch inferred for signal `\logic32.\r[3]' from process `\logic32.$rtl/f32.v:31$proc$256'.
+No latch inferred for signal `\logic32.\l[3]' from process `\logic32.$rtl/f32.v:30$proc$254'.
+No latch inferred for signal `\logic32.\r[2]' from process `\logic32.$rtl/f32.v:31$proc$252'.
+No latch inferred for signal `\logic32.\l[2]' from process `\logic32.$rtl/f32.v:30$proc$250'.
+No latch inferred for signal `\logic32.\r[1]' from process `\logic32.$rtl/f32.v:31$proc$248'.
+No latch inferred for signal `\logic32.\l[1]' from process `\logic32.$rtl/f32.v:30$proc$246'.
+No latch inferred for signal `\logic32.\r[0]' from process `\logic32.$rtl/f32.v:25$proc$245'.
+No latch inferred for signal `\logic32.\l[0]' from process `\logic32.$rtl/f32.v:24$proc$244'.
+No latch inferred for signal `\logic32.\res' from process `\logic32.$rtl/f32.v:33$proc$235'.
+No latch inferred for signal `\chain32.\c[32]' from process `\chain32.$rtl/f32.v:11$proc$222'.
+No latch inferred for signal `\chain32.\c[31]' from process `\chain32.$rtl/f32.v:11$proc$218'.
+No latch inferred for signal `\chain32.\c[30]' from process `\chain32.$rtl/f32.v:11$proc$214'.
+No latch inferred for signal `\chain32.\c[29]' from process `\chain32.$rtl/f32.v:11$proc$210'.
+No latch inferred for signal `\chain32.\c[28]' from process `\chain32.$rtl/f32.v:11$proc$206'.
+No latch inferred for signal `\chain32.\c[27]' from process `\chain32.$rtl/f32.v:11$proc$202'.
+No latch inferred for signal `\chain32.\c[26]' from process `\chain32.$rtl/f32.v:11$proc$198'.
+No latch inferred for signal `\chain32.\c[25]' from process `\chain32.$rtl/f32.v:11$proc$194'.
+No latch inferred for signal `\chain32.\c[24]' from process `\chain32.$rtl/f32.v:11$proc$190'.
+No latch inferred for signal `\chain32.\c[23]' from process `\chain32.$rtl/f32.v:11$proc$186'.
+No latch inferred for signal `\chain32.\c[22]' from process `\chain32.$rtl/f32.v:11$proc$182'.
+No latch inferred for signal `\chain32.\c[21]' from process `\chain32.$rtl/f32.v:11$proc$178'.
+No latch inferred for signal `\chain32.\c[20]' from process `\chain32.$rtl/f32.v:11$proc$174'.
+No latch inferred for signal `\chain32.\c[19]' from process `\chain32.$rtl/f32.v:11$proc$170'.
+No latch inferred for signal `\chain32.\c[18]' from process `\chain32.$rtl/f32.v:11$proc$166'.
+No latch inferred for signal `\chain32.\c[17]' from process `\chain32.$rtl/f32.v:11$proc$162'.
+No latch inferred for signal `\chain32.\c[16]' from process `\chain32.$rtl/f32.v:11$proc$158'.
+No latch inferred for signal `\chain32.\c[15]' from process `\chain32.$rtl/f32.v:11$proc$154'.
+No latch inferred for signal `\chain32.\c[14]' from process `\chain32.$rtl/f32.v:11$proc$150'.
+No latch inferred for signal `\chain32.\c[13]' from process `\chain32.$rtl/f32.v:11$proc$146'.
+No latch inferred for signal `\chain32.\c[12]' from process `\chain32.$rtl/f32.v:11$proc$142'.
+No latch inferred for signal `\chain32.\c[11]' from process `\chain32.$rtl/f32.v:11$proc$138'.
+No latch inferred for signal `\chain32.\c[10]' from process `\chain32.$rtl/f32.v:11$proc$134'.
+No latch inferred for signal `\chain32.\c[9]' from process `\chain32.$rtl/f32.v:11$proc$130'.
+No latch inferred for signal `\chain32.\c[8]' from process `\chain32.$rtl/f32.v:11$proc$126'.
+No latch inferred for signal `\chain32.\c[7]' from process `\chain32.$rtl/f32.v:11$proc$122'.
+No latch inferred for signal `\chain32.\c[6]' from process `\chain32.$rtl/f32.v:11$proc$118'.
+No latch inferred for signal `\chain32.\c[5]' from process `\chain32.$rtl/f32.v:11$proc$114'.
+No latch inferred for signal `\chain32.\c[4]' from process `\chain32.$rtl/f32.v:11$proc$110'.
+No latch inferred for signal `\chain32.\c[3]' from process `\chain32.$rtl/f32.v:11$proc$106'.
+No latch inferred for signal `\chain32.\c[2]' from process `\chain32.$rtl/f32.v:11$proc$102'.
+No latch inferred for signal `\chain32.\c[1]' from process `\chain32.$rtl/f32.v:11$proc$98'.
+No latch inferred for signal `\chain32.\c[0]' from process `\chain32.$rtl/f32.v:5$proc$97'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\firefly.\bank[15].word' using process `\firefly.$rtl/f32.v:88$proc$366'.
+  created $dff cell `$procdff$534' with positive edge clock.
+Creating register for signal `\firefly.\bank[14].word' using process `\firefly.$rtl/f32.v:88$proc$363'.
+  created $dff cell `$procdff$535' with positive edge clock.
+Creating register for signal `\firefly.\bank[13].word' using process `\firefly.$rtl/f32.v:88$proc$360'.
+  created $dff cell `$procdff$536' with positive edge clock.
+Creating register for signal `\firefly.\bank[12].word' using process `\firefly.$rtl/f32.v:88$proc$357'.
+  created $dff cell `$procdff$537' with positive edge clock.
+Creating register for signal `\firefly.\bank[11].word' using process `\firefly.$rtl/f32.v:88$proc$354'.
+  created $dff cell `$procdff$538' with positive edge clock.
+Creating register for signal `\firefly.\bank[10].word' using process `\firefly.$rtl/f32.v:88$proc$351'.
+  created $dff cell `$procdff$539' with positive edge clock.
+Creating register for signal `\firefly.\bank[9].word' using process `\firefly.$rtl/f32.v:88$proc$348'.
+  created $dff cell `$procdff$540' with positive edge clock.
+Creating register for signal `\firefly.\bank[8].word' using process `\firefly.$rtl/f32.v:88$proc$345'.
+  created $dff cell `$procdff$541' with positive edge clock.
+Creating register for signal `\firefly.\bank[7].word' using process `\firefly.$rtl/f32.v:88$proc$342'.
+  created $dff cell `$procdff$542' with positive edge clock.
+Creating register for signal `\firefly.\bank[6].word' using process `\firefly.$rtl/f32.v:88$proc$339'.
+  created $dff cell `$procdff$543' with positive edge clock.
+Creating register for signal `\firefly.\bank[5].word' using process `\firefly.$rtl/f32.v:88$proc$336'.
+  created $dff cell `$procdff$544' with positive edge clock.
+Creating register for signal `\firefly.\bank[4].word' using process `\firefly.$rtl/f32.v:88$proc$333'.
+  created $dff cell `$procdff$545' with positive edge clock.
+Creating register for signal `\firefly.\bank[3].word' using process `\firefly.$rtl/f32.v:88$proc$330'.
+  created $dff cell `$procdff$546' with positive edge clock.
+Creating register for signal `\firefly.\bank[2].word' using process `\firefly.$rtl/f32.v:88$proc$327'.
+  created $dff cell `$procdff$547' with positive edge clock.
+Creating register for signal `\firefly.\bank[1].word' using process `\firefly.$rtl/f32.v:88$proc$324'.
+  created $dff cell `$procdff$548' with positive edge clock.
+Creating register for signal `\firefly.\pc' using process `\firefly.$rtl/f32.v:93$proc$321'.
+  created $dff cell `$procdff$549' with positive edge clock.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `firefly.$rtl/f32.v:91$proc$393'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$392'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$391'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$390'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$389'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$388'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$387'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$386'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$385'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$384'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$383'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$382'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$381'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$380'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$379'.
+Found and cleaned up 1 empty switch in `\firefly.$rtl/f32.v:62$proc$376'.
+Removing empty process `firefly.$rtl/f32.v:62$proc$376'.
+Found and cleaned up 1 empty switch in `\firefly.$rtl/f32.v:61$proc$373'.
+Removing empty process `firefly.$rtl/f32.v:61$proc$373'.
+Found and cleaned up 1 empty switch in `\firefly.$rtl/f32.v:60$proc$370'.
+Removing empty process `firefly.$rtl/f32.v:60$proc$370'.
+Removing empty process `firefly.$rtl/f32.v:59$proc$369'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$366'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$366'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$363'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$363'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$360'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$360'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$357'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$357'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$354'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$354'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$351'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$351'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$348'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$348'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$345'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$345'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$342'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$342'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$339'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$339'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$336'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$336'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$333'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$333'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$330'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$330'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$327'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$327'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$324'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$324'.
+Removing empty process `firefly.$rtl/f32.v:93$proc$321'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$264'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$262'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$260'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$258'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$256'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$254'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$252'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$250'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$248'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$246'.
+Removing empty process `logic32.$rtl/f32.v:25$proc$245'.
+Removing empty process `logic32.$rtl/f32.v:24$proc$244'.
+Found and cleaned up 1 empty switch in `\logic32.$rtl/f32.v:33$proc$235'.
+Removing empty process `logic32.$rtl/f32.v:33$proc$235'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$222'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$218'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$214'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$210'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$206'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$202'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$198'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$194'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$190'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$186'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$182'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$178'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$174'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$170'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$166'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$162'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$158'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$154'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$150'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$146'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$142'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$138'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$134'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$130'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$126'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$122'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$118'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$114'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$110'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$106'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$102'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$98'.
+Removing empty process `chain32.$rtl/f32.v:5$proc$97'.
+Cleaned up 34 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+<suppressed ~7 debug messages>
+Optimizing module logic32.
+<suppressed ~3 debug messages>
+Optimizing module chain32.
+
+6.3. Executing FUTURE pass.
+
+6.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+Optimizing module logic32.
+Optimizing module chain32.
+
+6.5. Executing CHECK pass (checking for obvious problems).
+Checking module firefly...
+Checking module logic32...
+Checking module chain32...
+Found and reported 0 problems.
+
+6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Finding unused cells or wires in module \logic32..
+Finding unused cells or wires in module \chain32..
+Removed 0 unused cells and 277 unused wires.
+<suppressed ~4 debug messages>
+
+6.7. Executing OPT pass (performing simple optimizations).
+
+6.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+Optimizing module logic32.
+Optimizing module chain32.
+
+6.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 181 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 163 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+<suppressed ~54 debug messages>
+Finding identical cells in module `\logic32'.
+Computing hashes of 44 cells of `\logic32'.
+Finding duplicate cells in `\logic32'.
+Computing hashes of 41 cells of `\logic32'.
+Finding duplicate cells in `\logic32'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\chain32'.
+Computing hashes of 192 cells of `\chain32'.
+Finding duplicate cells in `\chain32'.
+Removed a total of 21 cells.
+
+6.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \logic32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \chain32..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~133 debug messages>
+
+6.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+  Optimizing cells in module \logic32.
+  Optimizing cells in module \chain32.
+Performed a total of 0 changes.
+
+6.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 163 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Finding identical cells in module `\logic32'.
+Computing hashes of 41 cells of `\logic32'.
+Finding duplicate cells in `\logic32'.
+Finding identical cells in module `\chain32'.
+Computing hashes of 192 cells of `\chain32'.
+Finding duplicate cells in `\chain32'.
+Removed a total of 0 cells.
+
+6.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Finding unused cells or wires in module \logic32..
+Finding unused cells or wires in module \chain32..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~2 debug messages>
+
+6.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+Optimizing module logic32.
+Optimizing module chain32.
+
+6.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \logic32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \chain32..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~133 debug messages>
+
+6.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+  Optimizing cells in module \logic32.
+  Optimizing cells in module \chain32.
+Performed a total of 0 changes.
+
+6.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 163 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Finding identical cells in module `\logic32'.
+Computing hashes of 41 cells of `\logic32'.
+Finding duplicate cells in `\logic32'.
+Finding identical cells in module `\chain32'.
+Computing hashes of 192 cells of `\chain32'.
+Finding duplicate cells in `\chain32'.
+Removed a total of 0 cells.
+
+6.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Finding unused cells or wires in module \logic32..
+Finding unused cells or wires in module \chain32..
+
+6.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+Optimizing module logic32.
+Optimizing module chain32.
+
+6.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+6.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 17 bits (of 18) from port B of cell firefly.$rtl/f32.v:67$add$270 ($add).
+Removed top 27 bits (of 32) from port B of cell firefly.$rtl/f32.v:68$ge$271 ($ge).
+Removed top 27 bits (of 32) from port B of cell firefly.$rtl/f32.v:68$le$272 ($le).
+Removed top 28 bits (of 32) from port B of cell firefly.$rtl/f32.v:69$le$274 ($le).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:73$eq$280 ($eq).
+Removed top 31 bits (of 32) from port B of cell firefly.$rtl/f32.v:75$ge$285 ($ge).
+Removed top 29 bits (of 32) from port B of cell firefly.$rtl/f32.v:75$le$286 ($le).
+Removed top 7 bits (of 8) from port B of cell firefly.$rtl/f32.v:76$eq$292 ($eq).
+Removed top 6 bits (of 8) from port B of cell firefly.$rtl/f32.v:77$eq$293 ($eq).
+Removed top 6 bits (of 8) from port B of cell firefly.$rtl/f32.v:78$eq$294 ($eq).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:79$eq$295 ($eq).
+Removed top 16 bits (of 32) from port B of cell firefly.$rtl/f32.v:79$or$296 ($or).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:80$eq$297 ($eq).
+Removed top 3 bits (of 8) from port B of cell firefly.$rtl/f32.v:82$eq$299 ($eq).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:83$eq$308 ($eq).
+Removed top 4 bits (of 8) from port B of cell firefly.$rtl/f32.v:83$eq$311 ($eq).
+Removed top 4 bits (of 8) from port B of cell firefly.$rtl/f32.v:83$eq$315 ($eq).
+Removed top 4 bits (of 8) from port B of cell firefly.$rtl/f32.v:84$eq$317 ($eq).
+Removed top 14 bits (of 32) from mux cell firefly.$rtl/f32.v:93$ternary$323 ($mux).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$403_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$404_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$405_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$406_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$407_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$408_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell firefly.$procmux$409_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$420_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$421_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$422_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$423_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$424_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$425_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell firefly.$procmux$426_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$437_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$438_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$439_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$440_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$441_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$442_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell firefly.$procmux$443_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell logic32.$procmux$528_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell logic32.$procmux$528_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell logic32.$procmux$529_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell logic32.$procmux$530_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell logic32.$procmux$531_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell logic32.$procmux$532_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell logic32.$procmux$533_CMP1 ($eq).
+
+6.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Finding unused cells or wires in module \logic32..
+Finding unused cells or wires in module \chain32..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.11. Executing OPT pass (performing simple optimizations).
+
+6.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+Optimizing module logic32.
+Optimizing module chain32.
+
+6.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 163 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Finding identical cells in module `\logic32'.
+Computing hashes of 41 cells of `\logic32'.
+Finding duplicate cells in `\logic32'.
+Finding identical cells in module `\chain32'.
+Computing hashes of 192 cells of `\chain32'.
+Finding duplicate cells in `\chain32'.
+Removed a total of 0 cells.
+
+6.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Finding unused cells or wires in module \logic32..
+Finding unused cells or wires in module \chain32..
+
+6.11.4. Finished fast OPT passes.
+
+6.12. Executing SORT pass.
+
+6.13. Printing statistics.
+
+=== chain32 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      166 wires
+      259 wire bits
+      102 public wires
+      195 public wire bits
+        5 ports
+       98 port bits
+      192 cells
+       64   $and
+       32   $or
+       96   $xor
+
+=== firefly ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      191 wires
+     2778 wire bits
+       58 public wires
+     1416 public wire bits
+       14 ports
+      192 port bits
+      162 cells
+        2   $add
+       16   $dff
+       56   $eq
+        2   $ge
+        3   $le
+       22   $logic_and
+        7   $logic_not
+        6   $logic_or
+        1   $mul
+       41   $mux
+        1   $or
+        3   $pmux
+        2   $reduce_bool
+        1 submodules
+        1   logic32
+
+=== logic32 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       45 wires
+      639 wire bits
+       21 public wires
+      520 public wire bits
+        4 ports
+      100 port bits
+       40 cells
+        1   $and
+       13   $eq
+        1   $logic_and
+        4   $logic_not
+       11   $mux
+        1   $not
+        2   $or
+        1   $pmux
+        1   $reduce_bool
+        3   $reduce_or
+        2   $xor
+        1 submodules
+        1   chain32
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      394 firefly
+       40 logic32
+      192   chain32
+
+        +----------Count including submodules.
+        | 
+      402 wires
+     3676 wire bits
+      181 public wires
+     2131 public wire bits
+       23 ports
+      390 port bits
+        - memories
+        - memory bits
+        - processes
+      394 cells
+        2   $add
+       65   $and
+       16   $dff
+       69   $eq
+        2   $ge
+        3   $le
+       23   $logic_and
+       11   $logic_not
+        6   $logic_or
+        1   $mul
+       52   $mux
+        1   $not
+       35   $or
+        4   $pmux
+        3   $reduce_bool
+        3   $reduce_or
+       98   $xor
+        1 submodules
+        1   logic32
+
+6.14. Executing CHECK pass (checking for obvious problems).
+Checking module chain32...
+Checking module firefly...
+Checking module logic32...
+Found and reported 0 problems.
+
+7. Executing CXXRTL backend.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `firefly'. Setting top module to firefly.
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \firefly
+Used module:     \logic32
+Used module:         \chain32
+
+7.1.2. Analyzing design hierarchy..
+Top module:  \firefly
+Used module:     \logic32
+Used module:         \chain32
+Removed 0 unused modules.
+
+7.2. Executing FLATTEN pass (flatten design).
+Deleting now unused module chain32.
+Deleting now unused module logic32.
+<suppressed ~2 debug messages>
+
+7.3. Executing PROC pass (convert processes to netlists).
+
+7.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+7.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+7.3.4. Executing PROC_INIT pass (extract init attributes).
+
+7.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+7.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+7.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+7.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+7.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+8. Executing Verilog-2005 frontend: rtl/f32.v
+Parsing Verilog input from `rtl/f32.v' to AST representation.
+Generating RTLIL representation for module `\chain32'.
+Generating RTLIL representation for module `\logic32'.
+Generating RTLIL representation for module `\firefly'.
+Successfully finished Verilog frontend.
+
+9. Executing SYNTH pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \firefly
+Used module:     \logic32
+Used module:         \chain32
+
+9.1.2. Analyzing design hierarchy..
+Top module:  \firefly
+Used module:     \logic32
+Used module:         \chain32
+Removed 0 unused modules.
+Mapping positional arguments of cell firefly.gates (logic32).
+Mapping positional arguments of cell logic32.u (chain32).
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $rtl/f32.v:62$proc$376 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:62$proc$376 in module firefly.
+Removed 1 dead cases from process $rtl/f32.v:61$proc$373 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:61$proc$373 in module firefly.
+Removed 1 dead cases from process $rtl/f32.v:60$proc$370 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:60$proc$370 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$366 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$363 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$360 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$357 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$354 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$351 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$348 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$345 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$342 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$339 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$336 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$333 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$330 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$327 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:88$proc$324 in module firefly.
+Marked 1 switch rules as full_case in process $rtl/f32.v:33$proc$235 in module logic32.
+Removed a total of 3 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 66 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~34 debug messages>
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$393'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$392'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$391'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$390'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$389'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$388'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$387'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$386'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$385'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$384'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$383'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$382'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$381'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$380'.
+Creating decoders for process `\firefly.$rtl/f32.v:91$proc$379'.
+Creating decoders for process `\firefly.$rtl/f32.v:62$proc$376'.
+     1/1: $1$mem2reg_rd$\regs$rtl/f32.v:62$268_DATA[31:0]$378
+Creating decoders for process `\firefly.$rtl/f32.v:61$proc$373'.
+     1/1: $1$mem2reg_rd$\regs$rtl/f32.v:61$267_DATA[31:0]$375
+Creating decoders for process `\firefly.$rtl/f32.v:60$proc$370'.
+     1/1: $1$mem2reg_rd$\regs$rtl/f32.v:60$266_DATA[31:0]$372
+Creating decoders for process `\firefly.$rtl/f32.v:59$proc$369'.
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$366'.
+     1/1: $0\bank[15].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$363'.
+     1/1: $0\bank[14].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$360'.
+     1/1: $0\bank[13].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$357'.
+     1/1: $0\bank[12].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$354'.
+     1/1: $0\bank[11].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$351'.
+     1/1: $0\bank[10].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$348'.
+     1/1: $0\bank[9].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$345'.
+     1/1: $0\bank[8].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$342'.
+     1/1: $0\bank[7].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$339'.
+     1/1: $0\bank[6].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$336'.
+     1/1: $0\bank[5].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$333'.
+     1/1: $0\bank[4].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$330'.
+     1/1: $0\bank[3].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$327'.
+     1/1: $0\bank[2].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:88$proc$324'.
+     1/1: $0\bank[1].word[31:0]
+Creating decoders for process `\firefly.$rtl/f32.v:93$proc$321'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$264'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$262'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$260'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$258'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$256'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$254'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$252'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$250'.
+Creating decoders for process `\logic32.$rtl/f32.v:31$proc$248'.
+Creating decoders for process `\logic32.$rtl/f32.v:30$proc$246'.
+Creating decoders for process `\logic32.$rtl/f32.v:25$proc$245'.
+Creating decoders for process `\logic32.$rtl/f32.v:24$proc$244'.
+Creating decoders for process `\logic32.$rtl/f32.v:33$proc$235'.
+     1/1: $1\res[31:0]
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$222'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$218'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$214'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$210'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$206'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$202'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$198'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$194'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$190'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$186'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$182'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$178'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$174'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$170'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$166'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$162'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$158'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$154'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$150'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$146'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$142'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$138'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$134'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$130'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$126'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$122'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$118'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$114'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$110'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$106'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$102'.
+Creating decoders for process `\chain32.$rtl/f32.v:11$proc$98'.
+Creating decoders for process `\chain32.$rtl/f32.v:5$proc$97'.
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\firefly.\regs[15]' from process `\firefly.$rtl/f32.v:91$proc$393'.
+No latch inferred for signal `\firefly.\regs[14]' from process `\firefly.$rtl/f32.v:91$proc$392'.
+No latch inferred for signal `\firefly.\regs[13]' from process `\firefly.$rtl/f32.v:91$proc$391'.
+No latch inferred for signal `\firefly.\regs[12]' from process `\firefly.$rtl/f32.v:91$proc$390'.
+No latch inferred for signal `\firefly.\regs[11]' from process `\firefly.$rtl/f32.v:91$proc$389'.
+No latch inferred for signal `\firefly.\regs[10]' from process `\firefly.$rtl/f32.v:91$proc$388'.
+No latch inferred for signal `\firefly.\regs[9]' from process `\firefly.$rtl/f32.v:91$proc$387'.
+No latch inferred for signal `\firefly.\regs[8]' from process `\firefly.$rtl/f32.v:91$proc$386'.
+No latch inferred for signal `\firefly.\regs[7]' from process `\firefly.$rtl/f32.v:91$proc$385'.
+No latch inferred for signal `\firefly.\regs[6]' from process `\firefly.$rtl/f32.v:91$proc$384'.
+No latch inferred for signal `\firefly.\regs[5]' from process `\firefly.$rtl/f32.v:91$proc$383'.
+No latch inferred for signal `\firefly.\regs[4]' from process `\firefly.$rtl/f32.v:91$proc$382'.
+No latch inferred for signal `\firefly.\regs[3]' from process `\firefly.$rtl/f32.v:91$proc$381'.
+No latch inferred for signal `\firefly.\regs[2]' from process `\firefly.$rtl/f32.v:91$proc$380'.
+No latch inferred for signal `\firefly.\regs[1]' from process `\firefly.$rtl/f32.v:91$proc$379'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$rtl/f32.v:62$268_DATA' from process `\firefly.$rtl/f32.v:62$proc$376'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$rtl/f32.v:61$267_DATA' from process `\firefly.$rtl/f32.v:61$proc$373'.
+No latch inferred for signal `\firefly.$mem2reg_rd$\regs$rtl/f32.v:60$266_DATA' from process `\firefly.$rtl/f32.v:60$proc$370'.
+No latch inferred for signal `\firefly.\regs[0]' from process `\firefly.$rtl/f32.v:59$proc$369'.
+No latch inferred for signal `\logic32.\r[5]' from process `\logic32.$rtl/f32.v:31$proc$264'.
+No latch inferred for signal `\logic32.\l[5]' from process `\logic32.$rtl/f32.v:30$proc$262'.
+No latch inferred for signal `\logic32.\r[4]' from process `\logic32.$rtl/f32.v:31$proc$260'.
+No latch inferred for signal `\logic32.\l[4]' from process `\logic32.$rtl/f32.v:30$proc$258'.
+No latch inferred for signal `\logic32.\r[3]' from process `\logic32.$rtl/f32.v:31$proc$256'.
+No latch inferred for signal `\logic32.\l[3]' from process `\logic32.$rtl/f32.v:30$proc$254'.
+No latch inferred for signal `\logic32.\r[2]' from process `\logic32.$rtl/f32.v:31$proc$252'.
+No latch inferred for signal `\logic32.\l[2]' from process `\logic32.$rtl/f32.v:30$proc$250'.
+No latch inferred for signal `\logic32.\r[1]' from process `\logic32.$rtl/f32.v:31$proc$248'.
+No latch inferred for signal `\logic32.\l[1]' from process `\logic32.$rtl/f32.v:30$proc$246'.
+No latch inferred for signal `\logic32.\r[0]' from process `\logic32.$rtl/f32.v:25$proc$245'.
+No latch inferred for signal `\logic32.\l[0]' from process `\logic32.$rtl/f32.v:24$proc$244'.
+No latch inferred for signal `\logic32.\res' from process `\logic32.$rtl/f32.v:33$proc$235'.
+No latch inferred for signal `\chain32.\c[32]' from process `\chain32.$rtl/f32.v:11$proc$222'.
+No latch inferred for signal `\chain32.\c[31]' from process `\chain32.$rtl/f32.v:11$proc$218'.
+No latch inferred for signal `\chain32.\c[30]' from process `\chain32.$rtl/f32.v:11$proc$214'.
+No latch inferred for signal `\chain32.\c[29]' from process `\chain32.$rtl/f32.v:11$proc$210'.
+No latch inferred for signal `\chain32.\c[28]' from process `\chain32.$rtl/f32.v:11$proc$206'.
+No latch inferred for signal `\chain32.\c[27]' from process `\chain32.$rtl/f32.v:11$proc$202'.
+No latch inferred for signal `\chain32.\c[26]' from process `\chain32.$rtl/f32.v:11$proc$198'.
+No latch inferred for signal `\chain32.\c[25]' from process `\chain32.$rtl/f32.v:11$proc$194'.
+No latch inferred for signal `\chain32.\c[24]' from process `\chain32.$rtl/f32.v:11$proc$190'.
+No latch inferred for signal `\chain32.\c[23]' from process `\chain32.$rtl/f32.v:11$proc$186'.
+No latch inferred for signal `\chain32.\c[22]' from process `\chain32.$rtl/f32.v:11$proc$182'.
+No latch inferred for signal `\chain32.\c[21]' from process `\chain32.$rtl/f32.v:11$proc$178'.
+No latch inferred for signal `\chain32.\c[20]' from process `\chain32.$rtl/f32.v:11$proc$174'.
+No latch inferred for signal `\chain32.\c[19]' from process `\chain32.$rtl/f32.v:11$proc$170'.
+No latch inferred for signal `\chain32.\c[18]' from process `\chain32.$rtl/f32.v:11$proc$166'.
+No latch inferred for signal `\chain32.\c[17]' from process `\chain32.$rtl/f32.v:11$proc$162'.
+No latch inferred for signal `\chain32.\c[16]' from process `\chain32.$rtl/f32.v:11$proc$158'.
+No latch inferred for signal `\chain32.\c[15]' from process `\chain32.$rtl/f32.v:11$proc$154'.
+No latch inferred for signal `\chain32.\c[14]' from process `\chain32.$rtl/f32.v:11$proc$150'.
+No latch inferred for signal `\chain32.\c[13]' from process `\chain32.$rtl/f32.v:11$proc$146'.
+No latch inferred for signal `\chain32.\c[12]' from process `\chain32.$rtl/f32.v:11$proc$142'.
+No latch inferred for signal `\chain32.\c[11]' from process `\chain32.$rtl/f32.v:11$proc$138'.
+No latch inferred for signal `\chain32.\c[10]' from process `\chain32.$rtl/f32.v:11$proc$134'.
+No latch inferred for signal `\chain32.\c[9]' from process `\chain32.$rtl/f32.v:11$proc$130'.
+No latch inferred for signal `\chain32.\c[8]' from process `\chain32.$rtl/f32.v:11$proc$126'.
+No latch inferred for signal `\chain32.\c[7]' from process `\chain32.$rtl/f32.v:11$proc$122'.
+No latch inferred for signal `\chain32.\c[6]' from process `\chain32.$rtl/f32.v:11$proc$118'.
+No latch inferred for signal `\chain32.\c[5]' from process `\chain32.$rtl/f32.v:11$proc$114'.
+No latch inferred for signal `\chain32.\c[4]' from process `\chain32.$rtl/f32.v:11$proc$110'.
+No latch inferred for signal `\chain32.\c[3]' from process `\chain32.$rtl/f32.v:11$proc$106'.
+No latch inferred for signal `\chain32.\c[2]' from process `\chain32.$rtl/f32.v:11$proc$102'.
+No latch inferred for signal `\chain32.\c[1]' from process `\chain32.$rtl/f32.v:11$proc$98'.
+No latch inferred for signal `\chain32.\c[0]' from process `\chain32.$rtl/f32.v:5$proc$97'.
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\firefly.\bank[15].word' using process `\firefly.$rtl/f32.v:88$proc$366'.
+  created $dff cell `$procdff$534' with positive edge clock.
+Creating register for signal `\firefly.\bank[14].word' using process `\firefly.$rtl/f32.v:88$proc$363'.
+  created $dff cell `$procdff$535' with positive edge clock.
+Creating register for signal `\firefly.\bank[13].word' using process `\firefly.$rtl/f32.v:88$proc$360'.
+  created $dff cell `$procdff$536' with positive edge clock.
+Creating register for signal `\firefly.\bank[12].word' using process `\firefly.$rtl/f32.v:88$proc$357'.
+  created $dff cell `$procdff$537' with positive edge clock.
+Creating register for signal `\firefly.\bank[11].word' using process `\firefly.$rtl/f32.v:88$proc$354'.
+  created $dff cell `$procdff$538' with positive edge clock.
+Creating register for signal `\firefly.\bank[10].word' using process `\firefly.$rtl/f32.v:88$proc$351'.
+  created $dff cell `$procdff$539' with positive edge clock.
+Creating register for signal `\firefly.\bank[9].word' using process `\firefly.$rtl/f32.v:88$proc$348'.
+  created $dff cell `$procdff$540' with positive edge clock.
+Creating register for signal `\firefly.\bank[8].word' using process `\firefly.$rtl/f32.v:88$proc$345'.
+  created $dff cell `$procdff$541' with positive edge clock.
+Creating register for signal `\firefly.\bank[7].word' using process `\firefly.$rtl/f32.v:88$proc$342'.
+  created $dff cell `$procdff$542' with positive edge clock.
+Creating register for signal `\firefly.\bank[6].word' using process `\firefly.$rtl/f32.v:88$proc$339'.
+  created $dff cell `$procdff$543' with positive edge clock.
+Creating register for signal `\firefly.\bank[5].word' using process `\firefly.$rtl/f32.v:88$proc$336'.
+  created $dff cell `$procdff$544' with positive edge clock.
+Creating register for signal `\firefly.\bank[4].word' using process `\firefly.$rtl/f32.v:88$proc$333'.
+  created $dff cell `$procdff$545' with positive edge clock.
+Creating register for signal `\firefly.\bank[3].word' using process `\firefly.$rtl/f32.v:88$proc$330'.
+  created $dff cell `$procdff$546' with positive edge clock.
+Creating register for signal `\firefly.\bank[2].word' using process `\firefly.$rtl/f32.v:88$proc$327'.
+  created $dff cell `$procdff$547' with positive edge clock.
+Creating register for signal `\firefly.\bank[1].word' using process `\firefly.$rtl/f32.v:88$proc$324'.
+  created $dff cell `$procdff$548' with positive edge clock.
+Creating register for signal `\firefly.\pc' using process `\firefly.$rtl/f32.v:93$proc$321'.
+  created $dff cell `$procdff$549' with positive edge clock.
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `firefly.$rtl/f32.v:91$proc$393'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$392'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$391'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$390'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$389'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$388'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$387'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$386'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$385'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$384'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$383'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$382'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$381'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$380'.
+Removing empty process `firefly.$rtl/f32.v:91$proc$379'.
+Found and cleaned up 1 empty switch in `\firefly.$rtl/f32.v:62$proc$376'.
+Removing empty process `firefly.$rtl/f32.v:62$proc$376'.
+Found and cleaned up 1 empty switch in `\firefly.$rtl/f32.v:61$proc$373'.
+Removing empty process `firefly.$rtl/f32.v:61$proc$373'.
+Found and cleaned up 1 empty switch in `\firefly.$rtl/f32.v:60$proc$370'.
+Removing empty process `firefly.$rtl/f32.v:60$proc$370'.
+Removing empty process `firefly.$rtl/f32.v:59$proc$369'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$366'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$366'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$363'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$363'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$360'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$360'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$357'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$357'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$354'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$354'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$351'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$351'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$348'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$348'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$345'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$345'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$342'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$342'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$339'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$339'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$336'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$336'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$333'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$333'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$330'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$330'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$327'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$327'.
+Found and cleaned up 2 empty switches in `\firefly.$rtl/f32.v:88$proc$324'.
+Removing empty process `firefly.$rtl/f32.v:88$proc$324'.
+Removing empty process `firefly.$rtl/f32.v:93$proc$321'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$264'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$262'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$260'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$258'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$256'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$254'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$252'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$250'.
+Removing empty process `logic32.$rtl/f32.v:31$proc$248'.
+Removing empty process `logic32.$rtl/f32.v:30$proc$246'.
+Removing empty process `logic32.$rtl/f32.v:25$proc$245'.
+Removing empty process `logic32.$rtl/f32.v:24$proc$244'.
+Found and cleaned up 1 empty switch in `\logic32.$rtl/f32.v:33$proc$235'.
+Removing empty process `logic32.$rtl/f32.v:33$proc$235'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$222'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$218'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$214'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$210'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$206'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$202'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$198'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$194'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$190'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$186'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$182'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$178'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$174'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$170'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$166'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$162'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$158'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$154'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$150'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$146'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$142'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$138'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$134'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$130'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$126'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$122'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$118'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$114'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$110'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$106'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$102'.
+Removing empty process `chain32.$rtl/f32.v:11$proc$98'.
+Removing empty process `chain32.$rtl/f32.v:5$proc$97'.
+Cleaned up 34 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+<suppressed ~7 debug messages>
+Optimizing module logic32.
+<suppressed ~3 debug messages>
+Optimizing module chain32.
+
+9.3. Executing CHECK pass (checking for obvious problems).
+Checking module firefly...
+Checking module logic32...
+Checking module chain32...
+Found and reported 0 problems.
+
+9.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module logic32.
+Deleting now unused module chain32.
+<suppressed ~2 debug messages>
+
+9.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.6. Executing CHECK pass (checking for obvious problems).
+Checking module firefly...
+Found and reported 0 problems.
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Removed 0 unused cells and 278 unused wires.
+<suppressed ~2 debug messages>
+
+9.8. Executing OPT pass (performing simple optimizations).
+
+9.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 417 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 396 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+9.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+9.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+Performed a total of 0 changes.
+
+9.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 396 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+9.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+9.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+Performed a total of 0 changes.
+
+9.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 396 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.9. Executing FSM pass (extract and optimize FSM).
+
+9.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+9.10. Executing OPT pass (performing simple optimizations).
+
+9.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 396 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+9.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+Performed a total of 0 changes.
+
+9.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 396 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$534 ($dff) from module firefly (D = $procmux$445_Y, Q = \bank[15].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$552 ($sdff) from module firefly (D = \result, Q = \bank[15].word).
+Adding SRST signal on $procdff$535 ($dff) from module firefly (D = $procmux$450_Y, Q = \bank[14].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$554 ($sdff) from module firefly (D = \result, Q = \bank[14].word).
+Adding SRST signal on $procdff$536 ($dff) from module firefly (D = $procmux$455_Y, Q = \bank[13].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$556 ($sdff) from module firefly (D = \result, Q = \bank[13].word).
+Adding SRST signal on $procdff$537 ($dff) from module firefly (D = $procmux$460_Y, Q = \bank[12].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$558 ($sdff) from module firefly (D = \result, Q = \bank[12].word).
+Adding SRST signal on $procdff$538 ($dff) from module firefly (D = $procmux$465_Y, Q = \bank[11].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$560 ($sdff) from module firefly (D = \result, Q = \bank[11].word).
+Adding SRST signal on $procdff$539 ($dff) from module firefly (D = $procmux$470_Y, Q = \bank[10].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$562 ($sdff) from module firefly (D = \result, Q = \bank[10].word).
+Adding SRST signal on $procdff$540 ($dff) from module firefly (D = $procmux$475_Y, Q = \bank[9].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$564 ($sdff) from module firefly (D = \result, Q = \bank[9].word).
+Adding SRST signal on $procdff$541 ($dff) from module firefly (D = $procmux$480_Y, Q = \bank[8].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$566 ($sdff) from module firefly (D = \result, Q = \bank[8].word).
+Adding SRST signal on $procdff$542 ($dff) from module firefly (D = $procmux$485_Y, Q = \bank[7].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$568 ($sdff) from module firefly (D = \result, Q = \bank[7].word).
+Adding SRST signal on $procdff$543 ($dff) from module firefly (D = $procmux$490_Y, Q = \bank[6].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$570 ($sdff) from module firefly (D = \result, Q = \bank[6].word).
+Adding SRST signal on $procdff$544 ($dff) from module firefly (D = $procmux$495_Y, Q = \bank[5].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$572 ($sdff) from module firefly (D = \result, Q = \bank[5].word).
+Adding SRST signal on $procdff$545 ($dff) from module firefly (D = $procmux$500_Y, Q = \bank[4].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$574 ($sdff) from module firefly (D = \result, Q = \bank[4].word).
+Adding SRST signal on $procdff$546 ($dff) from module firefly (D = $procmux$505_Y, Q = \bank[3].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$576 ($sdff) from module firefly (D = \result, Q = \bank[3].word).
+Adding SRST signal on $procdff$547 ($dff) from module firefly (D = $procmux$510_Y, Q = \bank[2].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$578 ($sdff) from module firefly (D = \result, Q = \bank[2].word).
+Adding SRST signal on $procdff$548 ($dff) from module firefly (D = $procmux$515_Y, Q = \bank[1].word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$580 ($sdff) from module firefly (D = \result, Q = \bank[1].word).
+Adding SRST signal on $procdff$549 ($dff) from module firefly (D = \pcnext, Q = \pc, rval = 18'000000000000000000).
+
+9.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Removed 31 unused cells and 32 unused wires.
+<suppressed ~32 debug messages>
+
+9.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+9.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+Performed a total of 0 changes.
+
+9.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 365 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 17 bits (of 18) from port B of cell firefly.$rtl/f32.v:67$add$270 ($add).
+Removed top 27 bits (of 32) from port B of cell firefly.$rtl/f32.v:68$ge$271 ($ge).
+Removed top 27 bits (of 32) from port B of cell firefly.$rtl/f32.v:68$le$272 ($le).
+Removed top 28 bits (of 32) from port B of cell firefly.$rtl/f32.v:69$le$274 ($le).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:73$eq$280 ($eq).
+Removed top 31 bits (of 32) from port B of cell firefly.$rtl/f32.v:75$ge$285 ($ge).
+Removed top 29 bits (of 32) from port B of cell firefly.$rtl/f32.v:75$le$286 ($le).
+Removed top 7 bits (of 8) from port B of cell firefly.$rtl/f32.v:76$eq$292 ($eq).
+Removed top 6 bits (of 8) from port B of cell firefly.$rtl/f32.v:77$eq$293 ($eq).
+Removed top 6 bits (of 8) from port B of cell firefly.$rtl/f32.v:78$eq$294 ($eq).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:79$eq$295 ($eq).
+Removed top 16 bits (of 32) from port B of cell firefly.$rtl/f32.v:79$or$296 ($or).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:80$eq$297 ($eq).
+Removed top 3 bits (of 8) from port B of cell firefly.$rtl/f32.v:82$eq$299 ($eq).
+Removed top 5 bits (of 8) from port B of cell firefly.$rtl/f32.v:83$eq$308 ($eq).
+Removed top 4 bits (of 8) from port B of cell firefly.$rtl/f32.v:83$eq$311 ($eq).
+Removed top 4 bits (of 8) from port B of cell firefly.$rtl/f32.v:83$eq$315 ($eq).
+Removed top 4 bits (of 8) from port B of cell firefly.$rtl/f32.v:84$eq$317 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$403_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$404_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$405_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$406_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$407_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$408_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell firefly.$procmux$409_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$420_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$421_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$422_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$423_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$424_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$425_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell firefly.$procmux$426_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$437_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$438_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$439_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$procmux$440_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$441_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$procmux$442_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell firefly.$procmux$443_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$flatten\gates.$rtl/f32.v:26$eq$233 ($eq).
+Removed top 3 bits (of 4) from port B of cell firefly.$flatten\gates.$procmux$533_CMP1 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$flatten\gates.$procmux$532_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell firefly.$flatten\gates.$procmux$531_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$flatten\gates.$procmux$530_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$flatten\gates.$procmux$529_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell firefly.$flatten\gates.$procmux$528_CMP0 ($eq).
+
+9.12. Executing PEEPOPT pass (run peephole optimizers).
+
+9.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module firefly:
+  creating $macc model for $rtl/f32.v:82$mul$300 ($mul).
+  creating $macc model for $rtl/f32.v:67$add$270 ($add).
+  creating $macc model for $rtl/f32.v:64$add$269 ($add).
+  creating $alu model for $macc $rtl/f32.v:64$add$269.
+  creating $alu model for $macc $rtl/f32.v:67$add$270.
+  creating $macc cell for $rtl/f32.v:82$mul$300: $auto$alumacc.cc:427:replace_macc$583
+  creating $alu model for $rtl/f32.v:75$le$286 ($le): new $alu
+  creating $alu model for $rtl/f32.v:75$ge$285 ($ge): new $alu
+  creating $alu model for $rtl/f32.v:69$le$274 ($le): new $alu
+  creating $alu model for $rtl/f32.v:68$le$272 ($le): new $alu
+  creating $alu model for $rtl/f32.v:68$ge$271 ($ge): new $alu
+  creating $alu model for $rtl/f32.v:84$eq$317 ($eq): merged with $rtl/f32.v:69$le$274.
+  creating $alu model for $rtl/f32.v:82$eq$299 ($eq): merged with $rtl/f32.v:68$le$272.
+  creating $alu model for $rtl/f32.v:80$eq$297 ($eq): merged with $rtl/f32.v:75$le$286.
+  creating $alu model for $rtl/f32.v:76$eq$292 ($eq): merged with $rtl/f32.v:75$ge$285.
+  creating $alu cell for $rtl/f32.v:68$ge$271: $auto$alumacc.cc:578:replace_alu$589
+  creating $alu cell for $rtl/f32.v:68$le$272, $rtl/f32.v:82$eq$299: $auto$alumacc.cc:578:replace_alu$602
+  creating $alu cell for $rtl/f32.v:69$le$274, $rtl/f32.v:84$eq$317: $auto$alumacc.cc:578:replace_alu$611
+  creating $alu cell for $rtl/f32.v:75$ge$285, $rtl/f32.v:76$eq$292: $auto$alumacc.cc:578:replace_alu$620
+  creating $alu cell for $rtl/f32.v:75$le$286, $rtl/f32.v:80$eq$297: $auto$alumacc.cc:578:replace_alu$633
+  creating $alu cell for $rtl/f32.v:67$add$270: $auto$alumacc.cc:578:replace_alu$642
+  creating $alu cell for $rtl/f32.v:64$add$269: $auto$alumacc.cc:578:replace_alu$645
+  created 7 $alu and 1 $macc cells.
+
+9.15. Executing SHARE pass (SAT-based resource sharing).
+
+9.16. Executing OPT pass (performing simple optimizations).
+
+9.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 380 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+9.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+Performed a total of 0 changes.
+
+9.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 380 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+9.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+9.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+Performed a total of 0 changes.
+
+9.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 380 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.17. Executing MEMORY pass.
+
+9.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+9.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+9.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+9.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+9.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.19. Executing OPT pass (performing simple optimizations).
+
+9.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+<suppressed ~9 debug messages>
+
+9.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 386 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 384 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+9.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Removed 3 unused cells and 11 unused wires.
+<suppressed ~4 debug messages>
+
+9.19.5. Finished fast OPT passes.
+
+9.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9.21. Executing OPT pass (performing simple optimizations).
+
+9.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 381 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \firefly..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+9.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \firefly.
+Performed a total of 0 changes.
+
+9.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 381 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Removed a total of 0 cells.
+
+9.21.6. Executing OPT_SHARE pass.
+
+9.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+
+9.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+
+9.21.10. Finished fast OPT passes. (There is nothing left to do.)
+
+9.22. Executing TECHMAP pass (map to technology primitives).
+
+9.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+9.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \a * \b (32x32 bits, unsigned)
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$15a3b70ea5534c0cc298fa6d405a538b5f71cb9e\_90_alu for cells of type $alu.
+Using template $paramod$df9553132937e7736c5a38f2f1f29abeed1637af\_90_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using template $paramod$4504179771182265d0fe43701f70377fc04ca361\_90_alu for cells of type $alu.
+Using template $paramod$ea402187f386206c0840504755479bf827f47707\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1891 debug messages>
+
+9.23. Executing OPT pass (performing simple optimizations).
+
+9.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firefly.
+<suppressed ~4433 debug messages>
+
+9.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\firefly'.
+Computing hashes of 8965 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 8712 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 8598 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 8578 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 8574 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+Computing hashes of 8571 cells of `\firefly'.
+Finding duplicate cells in `\firefly'.
+<suppressed ~1182 debug messages>
+Removed a total of 394 cells.
+
+9.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firefly..
+Removed 235 unused cells and 1349 unused wires.
+<suppressed ~236 debug messages>
+
+9.23.5. Finished fast OPT passes.
+
+9.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `firefly'. Setting top module to firefly.
+
+9.24.1. Analyzing design hierarchy..
+Top module:  \firefly
+
+9.24.2. Analyzing design hierarchy..
+Top module:  \firefly
+Removed 0 unused modules.
+
+9.25. Printing statistics.
+
+=== firefly ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3019 wires
+    12451 wire bits
+      181 public wires
+     2131 public wire bits
+       14 ports
+      192 port bits
+     8336 cells
+     3435   $_AND_
+      727   $_MUX_
+       99   $_NOT_
+     2341   $_OR_
+      480   $_SDFFE_PP0P_
+       18   $_SDFF_PP0_
+     1234   $_XOR_
+        2   $scopeinfo
+
+9.26. Executing CHECK pass (checking for obvious problems).
+Checking module firefly...
+Found and reported 0 problems.
+
+10. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+11. Executing ABC pass (technology mapping using ABC).
+
+11.1. Summary of detected clock domains:
+  2 cells in clk={ }, en={ }, arst={ }, srst={ }
+  9312 cells in clk=\clk, en={ }, arst={ }, srst={ }
+
+11.2. Extracting gate netlist of module `\firefly' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+11.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+11.3. Extracting gate netlist of module `\firefly' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk
+
+11.3.1. Executed ABC.
+Extracted 8814 gates and 9378 wires to a netlist network with 563 inputs and 602 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+11.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:    11602
+ABC RESULTS:               NOT cells:     9006
+ABC RESULTS:        internal signals:     8213
+ABC RESULTS:           input signals:      563
+ABC RESULTS:          output signals:      602
+Removing temp directory.
+Removing global temp directory.
+
+12. Executing AIGMAP pass (map logic to AIG).
+Module firefly: replaced 0 cells with 0 new cells, skipped 21108 cells.
+  not replaced 4 cell types:
+   11602 $_AND_
+     498 $_DFF_P_
+    9006 $_NOT_
+       2 $scopeinfo
+Removed 0 unused cells and 4611 unused wires.
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module firefly...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== firefly ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    20557 wires
+    21808 wire bits
+       53 public wires
+     1304 public wire bits
+       14 ports
+      192 port bits
+    21108 cells
+    11602   $_AND_
+      498   $_DFF_P_
+     9006   $_NOT_
+        2   $scopeinfo
+
+15. Executing JSON backend.
+
+End of script. Logfile hash: 8c9d1ac86d, time: 4.11s, user: 4.11s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 67% 1x abc (2 sec), 5% 2x write_json (0 sec), ...

@@ -1,0 +1,17 @@
+// 高 8 位是红色，中间是绿色，低 8 位是蓝色。
+def PAPER = 196608;
+def AMBER = 16761163;
+fn dot(x,y,color) {
+  ram[PAPER+y*320+x] = color;
+}
+fn main() {
+  var n = 0;
+  loop(n < 180) {
+    dot(70+n,n,AMBER);
+    dot(249-n,n,65535);
+    n=n+1;
+  }
+  ram[262131]='H';
+  ram[262131]='i';
+  ret 6*7;
+}

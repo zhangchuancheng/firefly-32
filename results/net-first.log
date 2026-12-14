@@ -1,0 +1,4 @@
+matched 500000
+matched 1000000
+matched 1500000
+PASS first  cycles=1854004  regWrites=1388075  stores=363225  frames=1  wordsCompared=262144  seconds=30.0429

@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "math",
+    "depth": 2,
+    "counts": [
+      5952319,
+      38059,
+      246
+    ],
+    "words": 543,
+    "leafWords": 56,
+    "answer": 3628800
+  },
+  {
+    "kind": "compiler",
+    "depth": 1,
+    "counts": [
+      327355638,
+      2102867
+    ],
+    "words": 543,
+    "leafWords": 3168,
+    "answer": 3168
+  },
+  {
+    "kind": "math",
+    "depth": 3,
+    "counts": [
+      928911254,
+      5952319,
+      38059,
+      246
+    ],
+    "words": 543,
+    "leafWords": 56,
+    "answer": 3628800
+  }
+]
